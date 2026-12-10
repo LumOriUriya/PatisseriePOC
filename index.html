@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#24150f" />
+  <title>Miel Pâtisserie</title>
+  <script>
+    // language: ?lang= → saved choice → browser languages → English; direction follows; motion before paint
+    (function () {
+      var L = ["he", "en", "ru", "ar"], h = document.documentElement;
+      var q = new URLSearchParams(location.search).get("lang"), s = null;
+      try { s = localStorage.getItem("siteLang"); } catch (e) {}
+      var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+        .map(function (x) { x = String(x).slice(0, 2).toLowerCase(); return x === "iw" ? "he" : x; })
+        .filter(function (x) { return L.indexOf(x) >= 0; })[0];
+      var l = [q, s, nav, "en"].filter(function (x) { return L.indexOf(x) >= 0; })[0];
+      if (q && L.indexOf(q) >= 0) try { localStorage.setItem("siteLang", q); } catch (e) {}
+      h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
+      var m = null; try { m = localStorage.getItem("siteMotion"); } catch (e) {}
+      h.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
+    })();
+  </script>
+  <link rel="stylesheet" href="fonts/index.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
+
+  <header class="hdr" id="hdr">
+    <div class="promo" role="region" data-ta="aria-label:promos" aria-label="הודעות">
+      <div class="announce" id="announce">
+        <p class="on" data-t="promo1"></p>
+        <p data-t="promo2"></p>
+        <p data-t="promo3"></p>
+      </div>
+    </div>
+    <div class="hdr-row">
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" data-ta="aria-label:menu" aria-label="תפריט"><i></i><i></i><i></i></button>
+      <a class="logo" href="#main" id="logo"><span class="logo-w" lang="fr" dir="ltr">MIEL</span><span class="logo-s" id="logoSub"></span></a>
+      <nav class="nav" id="drawer" data-ta="aria-label:mainNav" aria-label="ניווט ראשי">
+        <a href="#vitrine" data-t="navVitrine"></a>
+        <a href="#build" data-t="navBuild"></a>
+        <a href="#world" data-t="navWorld"></a>
+        <a href="#order" data-t="navOrder"></a>
+        <a href="#visit" data-t="navVisit"></a>
+      </nav>
+      <div class="tools">
+        <label class="sr" for="lang" data-t="langLabel">שפה</label>
+        <select id="lang" class="lang">
+          <option value="he" lang="he">עברית</option>
+          <option value="en" lang="en">English</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="ar" lang="ar">العربية</option>
+        </select>
+        <a class="btn btn-sm" href="#order" data-t="orderCta"></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO FILM -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-media">
+        <video id="heroVideo" muted loop playsinline preload="metadata" data-ta="aria-label:heroVideo"></video>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <canvas id="dust" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-copy">
+        <p class="kicker" data-t="heroKicker"></p>
+        <h1 id="heroTitle" data-th="heroTitle"></h1>
+        <p class="hero-sub" data-t="heroSub"></p>
+        <div class="hero-cta">
+          <a class="btn btn-light" href="#vitrine" data-t="heroBtn1"></a>
+          <a class="link-light" href="#order" data-t="heroBtn2"></a>
+        </div>
+      </div>
+      <span class="scroll-hint" aria-hidden="true"><span data-t="scrollHint"></span><i></i></span>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true" lang="fr" dir="ltr">
+      <div class="mq-track">
+        <span>Croissant</span><b>✦</b><span>Canelé</span><b>✦</b><span>Paris-Brest</span><b>✦</b><span>Mille-feuille</span><b>✦</b><span>Religieuse</span><b>✦</b><span>Opéra</span><b>✦</b><span>Fraisier</span><b>✦</b><span>Financier</span><b>✦</b>
+        <span>Croissant</span><b>✦</b><span>Canelé</span><b>✦</b><span>Paris-Brest</span><b>✦</b><span>Mille-feuille</span><b>✦</b><span>Religieuse</span><b>✦</b><span>Opéra</span><b>✦</b><span>Fraisier</span><b>✦</b><span>Financier</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- BUILD: the signature cake assembled by scroll -->
+    <section class="build" id="build" aria-labelledby="buildTitle">
+      <div class="build-sticky">
+        <div class="build-head">
+          <p class="kicker" data-t="buildKicker"></p>
+          <h2 id="buildTitle" data-t="buildTitle"></h2>
+          <p class="build-sub" data-t="buildSub"></p>
+        </div>
+        <div class="build-stage">
+          <canvas id="cake" role="img" data-ta="aria-label:buildCanvas"></canvas>
+        </div>
+        <ol class="steps" id="steps">
+          <li data-step="1"><span class="step-n"></span><h3 data-t="s1t"></h3><p data-t="s1d"></p></li>
+          <li data-step="2"><span class="step-n"></span><h3 data-t="s2t"></h3><p data-t="s2d"></p></li>
+          <li data-step="3"><span class="step-n"></span><h3 data-t="s3t"></h3><p data-t="s3d"></p></li>
+          <li data-step="4"><span class="step-n"></span><h3 data-t="s4t"></h3><p data-t="s4d"></p></li>
+          <li data-step="5"><span class="step-n"></span><h3 data-t="s5t"></h3><p data-t="s5d"></p></li>
+          <li data-step="6"><span class="step-n"></span><h3 data-t="s6t"></h3><p data-t="s6d"></p></li>
+          <li data-step="7"><span class="step-n"></span><h3 data-t="s7t"></h3><p data-t="s7d"></p></li>
+          <li data-step="8"><span class="step-n"></span><h3 data-t="s8t"></h3><p data-t="s8d"></p></li>
+        </ol>
+        <div class="build-final" id="buildFinal">
+          <h3 data-t="buildFinalT"></h3>
+          <p><span data-t="buildFinalD"></span> · <span class="price" id="sigPrice"></span></p>
+          <a class="btn btn-gold" href="#order" data-t="buildFinalBtn"></a>
+        </div>
+        <div class="build-bar" aria-hidden="true"><i id="buildBar"></i></div>
+      </div>
+    </section>
+
+    <!-- VITRINE -->
+    <section class="vitrine" id="vitrine" aria-labelledby="vitTitle">
+      <div class="sec-head">
+        <p class="kicker" data-t="vitKicker"></p>
+        <h2 id="vitTitle" data-t="vitTitle"></h2>
+        <p data-t="vitSub"></p>
+      </div>
+      <div class="cats" role="group" data-ta="aria-label:catsLabel" id="cats">
+        <button type="button" data-cat="all" aria-pressed="true" data-t="catAll"></button>
+        <button type="button" data-cat="morning" aria-pressed="false" data-t="catMorning"></button>
+        <button type="button" data-cat="small" aria-pressed="false" data-t="catSmall"></button>
+        <button type="button" data-cat="single" aria-pressed="false" data-t="catSingle"></button>
+        <button type="button" data-cat="cakes" aria-pressed="false" data-t="catCakes"></button>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <p class="vat" data-t="vat"></p>
+    </section>
+
+    <!-- ATELIER -->
+    <section class="atelier" aria-labelledby="atTitle">
+      <div class="at-media">
+        <video id="atVideo" src="video/atelier.mp4" poster="video/atelier.jpg" muted loop playsinline preload="metadata" data-ta="aria-label:atelierVideo"></video>
+      </div>
+      <div class="at-copy">
+        <p class="kicker" data-t="atelierKicker"></p>
+        <h2 id="atTitle" data-t="atelierTitle"></h2>
+        <p data-t="atelierText"></p>
+        <dl class="stats">
+          <div><dt data-t="st1"></dt><dd><span class="num" data-to="27">27</span></dd></div>
+          <div><dt data-t="st2"></dt><dd><span class="num" data-to="48">48</span></dd></div>
+          <div><dt data-t="st3"></dt><dd><span class="num" data-to="0">0</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- WORLD TOUR -->
+    <section class="world" id="world" aria-labelledby="worldTitle">
+      <div class="sec-head">
+        <p class="kicker" data-t="worldKicker"></p>
+        <h2 id="worldTitle" data-t="worldTitle"></h2>
+        <p data-t="worldSub"></p>
+        <div class="rail-ctl">
+          <button type="button" class="arw" id="wPrev" data-ta="aria-label:prev" aria-label="הקודם"><span aria-hidden="true">→</span></button>
+          <button type="button" class="arw" id="wNext" data-ta="aria-label:next" aria-label="הבא"><span aria-hidden="true">←</span></button>
+        </div>
+      </div>
+      <div class="rail-wrap" tabindex="0" role="region" data-ta="aria-label:worldRail"><ul class="rail" id="rail"></ul></div>
+    </section>
+
+    <!-- ORDER -->
+    <section class="order" id="order" aria-labelledby="orderTitle">
+      <div class="order-img" aria-hidden="true"><img src="img/still-entremet.jpg" alt="" loading="lazy" data-px /></div>
+      <div class="order-copy">
+        <p class="kicker" data-t="orderKicker"></p>
+        <h2 id="orderTitle" data-t="orderTitle"></h2>
+        <p data-t="orderSub"></p>
+        <form id="orderForm" class="form" novalidate>
+          <fieldset>
+            <legend data-t="fFlavor"></legend>
+            <label><input type="radio" name="flavor" value="fl1" checked /> <span data-t="fl1"></span></label>
+            <label><input type="radio" name="flavor" value="fl2" /> <span data-t="fl2"></span></label>
+            <label><input type="radio" name="flavor" value="fl3" /> <span data-t="fl3"></span></label>
+            <label><input type="radio" name="flavor" value="fl4" /> <span data-t="fl4"></span></label>
+          </fieldset>
+          <fieldset>
+            <legend data-t="fSize"></legend>
+            <label><input type="radio" name="size" value="sz1" /> <span data-t="sz1"></span></label>
+            <label><input type="radio" name="size" value="sz2" checked /> <span data-t="sz2"></span></label>
+            <label><input type="radio" name="size" value="sz3" /> <span data-t="sz3"></span></label>
+          </fieldset>
+          <div class="row">
+            <label for="fDate" data-t="fDate"></label>
+            <input id="fDate" name="date" type="date" />
+          </div>
+          <div class="row">
+            <label for="fNote" data-t="fNote"></label>
+            <input id="fNote" name="note" type="text" maxlength="40" data-ta="placeholder:fNotePh" />
+          </div>
+          <button class="btn btn-gold" type="submit" data-t="fSend"></button>
+          <p class="hint" data-t="fHint"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit" aria-labelledby="visitTitle">
+      <div class="visit-img" aria-hidden="true"><img src="img/still-croissant.jpg" alt="" loading="lazy" data-px /></div>
+      <div class="visit-copy">
+        <p class="kicker" data-t="visitKicker"></p>
+        <h2 id="visitTitle" data-t="visitTitle"></h2>
+        <div class="visit-cols">
+          <div>
+            <h3 data-t="hours"></h3>
+            <dl class="hours" id="hours"></dl>
+          </div>
+          <div>
+            <h3 data-t="where"></h3>
+            <p id="addr"></p>
+            <p class="visit-btns">
+              <a class="btn btn-gold" id="dirLink" target="_blank" rel="noopener" data-t="directions"></a>
+              <a class="link-gold" id="callLink" data-t="call"></a>
+            </p>
+            <p class="hint" id="phoneDemo" data-t="phoneDemo"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="ftr-in">
+      <div>
+        <p class="logo-f" lang="fr" dir="ltr">MIEL</p>
+        <p data-t="footTag"></p>
+      </div>
+      <ul class="ftr-links">
+        <li><a href="accessibility.html" class="keep-shop" data-t="a11y"></a></li>
+        <li><a href="credits.html" class="keep-shop" data-t="credits"></a></li>
+      </ul>
+      <button type="button" class="motion" id="motionBtn" aria-pressed="false"><span class="motion-ico" aria-hidden="true"></span><span id="motionLbl"></span></button>
+    </div>
+    <p class="demo" data-t="demo"></p>
+    <p class="demo" id="rights"></p>
+  </footer>
+
+  <dialog id="dlg" class="dlg" aria-labelledby="dlgTitle">
+    <button type="button" class="dlg-x" id="dlgX" data-ta="aria-label:close" aria-label="סגירה"><span aria-hidden="true">×</span></button>
+    <img id="dlgImg" alt="" />
+    <div class="dlg-body">
+      <h2 id="dlgTitle"></h2>
+      <p id="dlgDesc"></p>
+      <p class="price" id="dlgPrice"></p>
+      <a class="btn btn-gold" id="dlgOrder" target="_blank" rel="noopener" data-t="orderThis"></a>
+      <p class="vat" data-t="vat"></p>
+    </div>
+  </dialog>
+
+  <script src="brands.js"></script>
+  <script src="i18n.js"></script>
+  <script src="cake.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
