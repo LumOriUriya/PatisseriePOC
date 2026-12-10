@@ -87,33 +87,31 @@
       </div>
     </div>
 
-    <!-- BUILD: the signature cake assembled by scroll -->
-    <section class="build" id="build" aria-labelledby="buildTitle">
-      <div class="build-sticky">
-        <div class="build-head">
+    <!-- FILM: real macro footage, scrubbed frame by frame by the scroll -->
+    <section class="film" id="build" aria-labelledby="buildTitle">
+      <div class="film-sticky">
+        <canvas id="film" role="img" data-ta="aria-label:buildCanvas"></canvas>
+        <div class="film-shade" aria-hidden="true"></div>
+        <div class="film-head" id="filmHead">
           <p class="kicker" data-t="buildKicker"></p>
-          <h2 id="buildTitle" data-t="buildTitle"></h2>
-          <p class="build-sub" data-t="buildSub"></p>
+          <h2 id="buildTitle" data-th="buildTitle"></h2>
+          <p class="film-sub" data-t="buildSub"></p>
         </div>
-        <div class="build-stage">
-          <canvas id="cake" role="img" data-ta="aria-label:buildCanvas"></canvas>
-        </div>
-        <ol class="steps" id="steps">
-          <li data-step="1"><span class="step-n"></span><h3 data-t="s1t"></h3><p data-t="s1d"></p></li>
-          <li data-step="2"><span class="step-n"></span><h3 data-t="s2t"></h3><p data-t="s2d"></p></li>
-          <li data-step="3"><span class="step-n"></span><h3 data-t="s3t"></h3><p data-t="s3d"></p></li>
-          <li data-step="4"><span class="step-n"></span><h3 data-t="s4t"></h3><p data-t="s4d"></p></li>
-          <li data-step="5"><span class="step-n"></span><h3 data-t="s5t"></h3><p data-t="s5d"></p></li>
-          <li data-step="6"><span class="step-n"></span><h3 data-t="s6t"></h3><p data-t="s6d"></p></li>
-          <li data-step="7"><span class="step-n"></span><h3 data-t="s7t"></h3><p data-t="s7d"></p></li>
-          <li data-step="8"><span class="step-n"></span><h3 data-t="s8t"></h3><p data-t="s8d"></p></li>
+        <ol class="chapters" id="steps">
+          <li><span class="ch-n" aria-hidden="true">01</span><h3 data-t="c1t"></h3><p data-t="c1d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">02</span><h3 data-t="c2t"></h3><p data-t="c2d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">03</span><h3 data-t="c3t"></h3><p data-t="c3d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">04</span><h3 data-t="c4t"></h3><p data-t="c4d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">05</span><h3 data-t="c5t"></h3><p data-t="c5d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">06</span><h3 data-t="c6t"></h3><p data-t="c6d"></p></li>
         </ol>
-        <div class="build-final" id="buildFinal">
+        <div class="film-final" id="buildFinal">
           <h3 data-t="buildFinalT"></h3>
           <p><span data-t="buildFinalD"></span> · <span class="price" id="sigPrice"></span></p>
-          <a class="btn btn-gold" href="#order" data-t="buildFinalBtn"></a>
+          <a class="btn btn-light" href="#order" data-t="buildFinalBtn"></a>
         </div>
-        <div class="build-bar" aria-hidden="true"><i id="buildBar"></i></div>
+        <div class="film-dots" aria-hidden="true" id="filmDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="film-load" id="filmLoad" aria-hidden="true"><i></i></div>
       </div>
     </section>
 
@@ -256,7 +254,7 @@
 
   <script src="brands.js"></script>
   <script src="i18n.js"></script>
-  <script src="cake.js"></script>
+  <script src="film.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

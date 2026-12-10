@@ -1,4 +1,4 @@
-/* Generic behaviour: i18n, header, hero film + dust, scroll-built cake, vitrine, world rail, order → WhatsApp, motion control. */
+/* Generic behaviour: i18n, header, hero film + dust, scroll-scrubbed film, vitrine, world rail, order → WhatsApp, motion control. */
 (function () {
   var B = window.BRAND, html = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -42,7 +42,7 @@
   $("#lang").addEventListener("change", function () {
     lang = this.value; html.lang = lang; html.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
     try { localStorage.setItem("siteLang", lang); } catch (e) {}
-    apply(); if (window.CAKE) { CAKE.resize(); onScroll(); }
+    apply(); onScroll();
   });
 
   // internal links keep ?shop=
@@ -105,32 +105,34 @@
   }
   requestAnimationFrame(dustFrame);
 
-  /* ---------- the cake, built by scroll ---------- */
-  var build = $("#build"), steps = $$("#steps li"), fin = $("#buildFinal"), bar = $("#buildBar");
+  /* ---------- the film, scrubbed by scroll (eased so it glides) ---------- */
+  var build = $("#build"), steps = $$("#steps li"), fin = $("#buildFinal"), head = $("#filmHead"), dots = $$("#filmDots i");
   function inBuild() { var r = build.getBoundingClientRect(); return r.top <= 0 && r.bottom >= window.innerHeight; }
   function progress() {
     if (!motionOn()) return 1;
     var r = build.getBoundingClientRect(), span = build.offsetHeight - window.innerHeight;
-    return Math.min(1, Math.max(0, -r.top / span * 1.08));
+    return Math.min(1, Math.max(0, -r.top / span));
   }
-  var rot = 0, animating = false, lastP = -1;
-  function paintCake() {
-    var p = progress();
-    var more = CAKE.draw(p, rot);
-    var n = CAKE.steps, cur = Math.min(n, Math.floor(p * n + .0001) + 1);
+  var TOTAL = 6 * 2.6 - 5 * .5, cur = 0, animating = false;
+  function chapterOf(p) { return Math.max(0, Math.min(5, Math.floor((p * TOTAL - .25) / 2.1))); }
+  function paintFilm(p) {
+    FILM.draw(p);
+    var ch = chapterOf(p), end = p >= .9;
     steps.forEach(function (li, i) {
-      li.classList.toggle("on", motionOn() ? (i + 1 === cur && p < .985) : false);
-      li.classList.toggle("done", motionOn() && (i + 1 < cur || p >= .985));
-      if (motionOn()) li.toggleAttribute("inert", !(i + 1 === cur) && window.innerWidth <= 900); else li.removeAttribute("inert");
+      var on = motionOn() && i === ch && p > .04 && !end;
+      li.classList.toggle("on", on);
+      if (motionOn()) li.toggleAttribute("inert", !on); else li.removeAttribute("inert");
     });
-    fin.classList.toggle("on", p >= .985);
-    bar.style.transform = "scaleX(" + p + ")";
-    return more || (motionOn() && p >= .76);
+    dots.forEach(function (d, i) { d.classList.toggle("on", i <= ch && p > .04); });
+    head.classList.toggle("off", motionOn() && p > .04);
+    fin.classList.toggle("on", end);
   }
   function loop() {
-    if (motionOn() && progress() >= .76) rot += .0025;
-    var more = paintCake();
-    if (more && isNear()) requestAnimationFrame(loop); else animating = false;
+    var target = progress();
+    cur += (target - cur) * (motionOn() ? .16 : 1);
+    if (Math.abs(target - cur) < .0004) cur = target;
+    paintFilm(cur);
+    if (cur !== target && isNear()) requestAnimationFrame(loop); else animating = false;
   }
   function isNear() { var r = build.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
   var pxEls = $$("[data-px]");
@@ -145,11 +147,13 @@
   }
   function onScroll() {
     hdrState(); parallax();
-    if (!window.CAKE || !isNear()) return;
+    if (!window.FILM) return;
+    if (build.getBoundingClientRect().top < innerHeight * 2.5) FILM.start();
+    if (!isNear()) return;
     if (!animating) { animating = true; requestAnimationFrame(loop); }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { dsize(); if (window.CAKE) { CAKE.resize(); paintCake(); } });
+  window.addEventListener("resize", function () { dsize(); if (window.FILM) { FILM.resize(); paintFilm(cur); } });
 
   /* ---------- vitrine ---------- */
   var cat = "all";
@@ -263,11 +267,11 @@
     $("#motionLbl").textContent = motionOn() ? t("motionOff") : t("motionOn");
     this.setAttribute("aria-pressed", motionOn() ? "false" : "true");
     if (!motionOn()) hv.style.transform = "";
-    syncVideos(); parallax(); if (window.CAKE) { CAKE.resize(); paintCake(); }
+    syncVideos(); parallax(); if (window.FILM) { cur = progress(); FILM.start(); paintFilm(cur); }
   });
 
   apply();
   syncVideos();
-  if (window.CAKE) { CAKE.resize(); paintCake(); }
+  if (window.FILM) { FILM.resize(); if (!motionOn()) { FILM.start(); cur = 1; } paintFilm(cur); }
   hdrState();
 })();
