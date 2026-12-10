@@ -174,7 +174,9 @@ html[data-motion="off"] .reveal { opacity: 1; transform: none; }
 .arw { width: 52px; height: 52px; border: 1px solid var(--ink); background: none; color: var(--ink); font-size: 20px; cursor: pointer; border-radius: 50%; }
 .arw:hover { background: var(--cocoa); color: #fff; }
 html[dir="ltr"] .arw span { display: inline-block; transform: scaleX(-1); }
-.rail { list-style: none; margin: 0; padding: 0 clamp(20px, 4vw, 56px) 20px; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.rail-wrap { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.rail-wrap:focus-visible { outline-offset: -4px; }
+.rail { list-style: none; margin: 0; padding: 0 clamp(20px, 4vw, 56px) 20px; display: flex; gap: 22px; width: max-content; }
 .rail li { flex: 0 0 clamp(240px, 24vw, 320px); scroll-snap-align: start; }
 .rail figure { margin: 0; }
 .rail .w-img { aspect-ratio: 4/5; overflow: hidden; }

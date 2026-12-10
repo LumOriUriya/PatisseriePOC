@@ -205,7 +205,7 @@
     });
   }
   function railBy(dir) {
-    var r = $("#rail"), step = r.querySelector("li").offsetWidth + 22;
+    var r = $(".rail-wrap"), step = $("#rail li").offsetWidth + 22;
     var sign = html.dir === "rtl" ? -1 : 1;
     r.scrollBy({ left: dir * step * sign, behavior: motionOn() ? "smooth" : "auto" });
   }
