@@ -71,8 +71,10 @@
   }, 4200);
 
   var atv = $("#atVideo");
+  var atNear = false;   // the atelier film loads only when it comes near the screen
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { atNear = es[0].isIntersecting; syncVideos(); }, { rootMargin: "300px 0px" }).observe(atv);
   function syncVideos() {
-    if (motionOn()) { var p = atv.play(); if (p && p.catch) p.catch(function () {}); } else atv.pause();
+    if (motionOn() && atNear) { var p = atv.play(); if (p && p.catch) p.catch(function () {}); } else atv.pause();
   }
 
   var pxEls = $$("[data-px]");
