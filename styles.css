@@ -502,3 +502,45 @@ html[lang="ru"] .at-line { font-size: clamp(20px, 1.8vw, 25px); }
 /* the visit block never pushes past a 360px phone (long Russian day names) */
 .visit-copy, .visit-cols > div { min-width: 0; max-width: 100%; }
 @media (max-width: 420px) { .hours { width: auto; gap: 8px 16px; } .hours dd { white-space: nowrap; } }
+
+/* ===== design review 2 fixes (2026-12-17) ===== */
+/* type: no tracked all-caps outside the French product names (.coll-labels b / .hl b keep theirs) */
+.kicker { text-transform: none; letter-spacing: .02em; font-size: 14px; }
+html[lang="en"] h1, html[lang="en"] h2, html[lang="ru"] h1, html[lang="ru"] h2 { text-transform: none; letter-spacing: .005em; }
+.ll-n { text-transform: none; letter-spacing: .02em; font-size: 14px; }
+@media (max-width: 1099px), (max-height: 599px) { .ll-n { font-size: 13px; letter-spacing: .01em; } }
+.btn.pill, .rail .w-c, .scroll-hint { text-transform: none; letter-spacing: .02em; }
+.scroll-hint { font-size: 13px; }
+/* Hebrew and Arabic are never letter-spaced (French words keep their own spacing) */
+html[lang="he"] :not([lang="fr"]):not([lang="fr"] *), html[lang="ar"] :not([lang="fr"]):not([lang="fr"] *) { letter-spacing: 0 !important; }
+/* hero headline: balanced lines, no one-word orphan */
+.cake-hero h1, .film-head h2 { text-wrap: balance; }
+/* the price sits on its own line under the final cake (no "·" separator) */
+.cake-final .price, .film-final .price { display: block; margin-top: 4px; font-size: 1.1em; }
+/* the seam between the collection and the vitrine: one flat black, the photo fades out earlier, then a deliberate hairline */
+.coll { background: #0b0806; padding-bottom: 0; }
+.coll-fig::after { background: linear-gradient(#0b0806, transparent 18%, transparent 70%, #0b0806); }
+.vitrine { border-top: 1px solid rgba(212,176,122,.15); padding-top: 96px; }
+@media (max-width: 700px) { .vitrine { padding-top: 72px; } .coll-split { padding-bottom: 8px; } }
+/* the vitrine: one grade over every photo so the shots sit together; 8 curated items, the rest behind one pill */
+.card-img img, .rail img { filter: saturate(.92) contrast(1.04); }
+.vit-more-row { max-width: 1280px; margin: 44px auto 0; padding: 0 clamp(20px, 4vw, 56px); text-align: center; }
+.vit-more[hidden] { display: none; }
+/* order image: the whole retouched cake, never blown up past its own size (no layer seam or soft crop),
+   on a background that matches the photo's black */
+.order-img { background: #0e0a07; }
+.order-img img { object-fit: contain; object-position: 50% 50%; max-width: 960px; margin: auto; }
+/* visit: the text stays inside the dark side of the photo; the scrim covers the text side only */
+.visit-copy { max-width: 640px; }
+.visit-cols { grid-template-columns: 1fr; gap: 28px; }
+.visit-img::after { background: linear-gradient(90deg, rgba(20,11,8,.94) 0%, rgba(20,11,8,.88) 45%, rgba(20,11,8,.35) 70%, rgba(20,11,8,0) 88%); }
+html[dir="rtl"] .visit-img::after { background: linear-gradient(-90deg, rgba(20,11,8,.94) 0%, rgba(20,11,8,.88) 45%, rgba(20,11,8,.35) 70%, rgba(20,11,8,0) 88%); }
+@media (max-width: 760px) { .visit-img::after, html[dir="rtl"] .visit-img::after { background: linear-gradient(0deg, rgba(20,11,8,.95) 0%, rgba(20,11,8,.88) 60%, rgba(20,11,8,.3) 88%, rgba(20,11,8,0) 100%); } }
+/* opening hours: every value (times and "closed") ends on the same edge */
+.hours dd { text-align: end; }
+/* collection on phones: labels stay inside the screen and show the price again */
+@media (max-width: 700px) {
+  .coll-split .coll-labels li { width: 26vw; }
+  .coll-split .hl-p { display: block; font-size: 12px; }
+}
+.cake-hero h1 .tl, .film-head h2 .tl { display: block; text-wrap: balance; }

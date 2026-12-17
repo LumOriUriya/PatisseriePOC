@@ -25,7 +25,7 @@
     })();
   </script>
   <link rel="stylesheet" href="fonts/index.css" />
-  <link rel="stylesheet" href="styles.css?v=dr1" />
+  <link rel="stylesheet" href="styles.css?v=dr2" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
@@ -89,7 +89,7 @@
         </ol>
         <div class="cake-final" id="cakeFinal">
           <h3 data-t="buildFinalT"></h3>
-          <p><span data-t="buildFinalD"></span> · <span class="price" id="sigPrice"></span></p>
+          <p><span data-t="buildFinalD"></span><span class="price" id="sigPrice"></span></p>
           <a class="btn btn-gold" href="#order" data-t="buildFinalBtn"></a>
         </div>
         <span class="scroll-hint" aria-hidden="true"><span data-t="scrollHint"></span><i></i></span>
@@ -117,7 +117,7 @@
         </ol>
         <div class="film-final" id="buildFinal">
           <h3 data-choc="finT"></h3>
-          <p><span data-choc="finD"></span> · <span class="price" id="chocPrice"></span></p>
+          <p><span data-choc="finD"></span><span class="price" id="chocPrice"></span></p>
           <a class="btn btn-gold" href="#order" data-choc="finBtn"></a>
         </div>
         <div class="film-dots" aria-hidden="true" id="filmDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -182,6 +182,7 @@
         <button type="button" data-cat="cakes" aria-pressed="false" data-t="catCakes"></button>
       </div>
       <ul class="grid" id="grid"></ul>
+      <p class="vit-more-row"><button type="button" class="btn btn-gold-line vit-more" id="vitMore" aria-controls="grid" hidden></button></p>
       <p class="vat" data-t="vat"></p>
     </section>
 
@@ -214,7 +215,7 @@
 
     <!-- ORDER -->
     <section class="order" id="order" aria-labelledby="orderTitle">
-      <div class="order-img" aria-hidden="true"><img src="img/cake/assembled.jpg" alt="" loading="lazy" data-px /></div>
+      <div class="order-img" aria-hidden="true"><img src="img/cake/assembled.jpg?v=2" alt="" loading="lazy" data-px /></div>
       <div class="order-copy">
         <p class="kicker" data-t="orderKicker"></p>
         <h2 id="orderTitle" data-t="orderTitle"></h2>
@@ -309,12 +310,12 @@
     </div>
   </dialog>
 
-  <script src="brands.js?v=admin1"></script>
-  <script src="db.js?v=admin1"></script>
-  <script src="i18n.js?v=dr1"></script>
-  <script src="stage.js?v=dr1"></script>
-  <script src="app.js?v=dr1"></script>
-  <script src="film.js?v=dr1"></script>
-  <script src="choc.js?v=dr1"></script>
+  <script src="brands.js?v=dr2"></script>
+  <script src="db.js?v=dr2"></script>
+  <script src="i18n.js?v=dr2"></script>
+  <script src="stage.js?v=dr2"></script>
+  <script src="app.js?v=dr2"></script>
+  <script src="film.js?v=dr2"></script>
+  <script src="choc.js?v=dr2"></script>
 </body>
 </html>

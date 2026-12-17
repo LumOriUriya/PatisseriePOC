@@ -15,7 +15,7 @@
     return s.replace(/\{(\w+)\}/g, function (m, k) {
       if (k in vars) return vars[k];
       if (k === "name") return L(B.name);
-      if (k === "address") return L(B.address);
+      if (k === "address") return isPlaceholder(L(B.address)) ? L(B.city) : L(B.address);
       if (k === "year") return new Date().getFullYear();
       return m;
     });
@@ -95,10 +95,19 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ---------- vitrine ---------- */
-  var cat = "all";
-  function renderGrid() {
+  var cat = "all", showAll = false, FEAT_N = 8;
+  // "all" opens with 8 curated items (VITRINE_FEATURED order, then the rest); the others render, and load, only after "show all"
+  function vitList() {
+    var live = PRODUCTS.filter(function (p) { return !p.hidden; });
+    if (cat !== "all") return { show: live.filter(function (p) { return p.cat === cat; }), total: 0 };
+    var F = window.VITRINE_FEATURED || [], rank = function (p) { var i = F.indexOf(p.id); return i < 0 ? F.length + live.indexOf(p) : i; };
+    var ordered = live.slice().sort(function (a, b) { return rank(a) - rank(b); });
+    return { show: showAll ? ordered : ordered.slice(0, FEAT_N), total: ordered.length };
+  }
+  function renderGrid(focusFrom) {
     var g = $("#grid"); g.innerHTML = "";
-    PRODUCTS.filter(function (p) { return cat === "all" || p.cat === cat; }).forEach(function (p) {
+    var v = vitList(), more = $("#vitMore");
+    v.show.forEach(function (p) {
       var li = document.createElement("li"); li.className = "card reveal";
       li.innerHTML = '<div class="card-img"><img src="' + p.img + '" alt="" loading="lazy" />' + (p.seasonal ? '<span class="badge"></span>' : "") + "</div>" +
         '<h3><button type="button" class="card-link"></button></h3><p></p><span class="price"></span>';
@@ -111,9 +120,13 @@
       $(".card-link", li).addEventListener("click", function () { openDlg(p, this); });
       g.appendChild(li);
     });
+    more.hidden = !(cat === "all" && !showAll && v.total > FEAT_N);
+    more.textContent = t("vitAll", { n: v.total });
     observeReveals();
     fillLastRow();
+    if (focusFrom != null) { var c = $$(".card-link", g)[focusFrom]; if (c) c.focus(); }
   }
+  $("#vitMore").addEventListener("click", function () { showAll = true; renderGrid(FEAT_N); });
   // no orphan row: the last card widens to fill the row, at the same height as its neighbours
   function fillLastRow() {
     var g = $("#grid"), cards = $$(".card", g); if (!cards.length) return;
@@ -128,7 +141,7 @@
   window.addEventListener("resize", function () { clearTimeout(fillT); fillT = setTimeout(fillLastRow, 120); });
   $$("#cats button").forEach(function (b) {
     b.addEventListener("click", function () {
-      cat = b.dataset.cat;
+      cat = b.dataset.cat; showAll = false;
       $$("#cats button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       renderGrid();
     });
@@ -187,7 +200,7 @@
 
   /* ---------- LumOU DB (schema patisserie_poc): products + site settings edited in admin.html ----------
      Read-only REST calls with the public key. Any failure (SQL not run yet, offline) keeps the built-in data in brands.js. */
-  var SKEYS = ["phone", "whatsapp", "email", "instagram", "facebook"], CACHE = "brand:patisserie_poc";
+  var SKEYS = ["phone", "whatsapp", "email", "instagram", "facebook", "address"], CACHE = "brand:patisserie_poc";
   function mergeSettings(d) { if (d) SKEYS.forEach(function (k) { if (d[k]) B[k] = String(d[k]); }); }
   try { mergeSettings(JSON.parse(localStorage.getItem(CACHE) || "null")); } catch (e) {}
   function loadDB() {
@@ -200,7 +213,7 @@
       var tr = function (r, k) { return { he: r[k] || "", en: r[k + "_en"] || "", ru: r[k + "_ru"] || "", ar: r[k + "_ar"] || "" }; };
       var map = function (r) {
         var lp = local[r.slug] || {}, up = (r.images || [])[0];
-        return { id: r.slug || "db" + r.id, cat: r.category, fr: r.label || lp.fr || "", img: up || lp.img || "", uploaded: !!up,
+        return { id: r.slug || "db" + r.id, hidden: !!lp.hidden && !up, cat: r.category, fr: r.label || lp.fr || "", img: up || lp.img || "", uploaded: !!up,
           price: r.price == null ? null : +r.price, seasonal: !!r.seasonal, name: tr(r, "name"), desc: tr(r, "descr") };
       };
       var vit = rows.filter(function (r) { return r.category !== "house"; }).map(map).filter(function (p) { return p.img; });
@@ -219,7 +232,10 @@
   /* ---------- world rail ---------- */
   function renderWorld() {
     var r = $("#rail"); r.innerHTML = "";
-    WORLD.forEach(function (w) {
+    var shown = WORLD.filter(function (w) { return !w.hidden; }), lands = {};
+    shown.forEach(function (w) { lands[String(w.c.en || "").split(",").pop().trim()] = 1; });
+    $$('[data-t="worldSub"]').forEach(function (el) { el.textContent = t("worldSub", { n: shown.length, c: Object.keys(lands).length }); });
+    shown.forEach(function (w) {
       var li = document.createElement("li");
       li.innerHTML = '<figure><div class="w-img"><img src="' + w.img + '" alt="" loading="lazy" /></div><figcaption><span class="w-c"></span><h3></h3><p></p></figcaption></figure>';
       $(".w-c", li).textContent = L(w.c); $("h3", li).textContent = L(w.n); $("p", li).textContent = L(w.l);
@@ -260,14 +276,20 @@
   });
 
   /* ---------- visit ---------- */
+  function isPlaceholder(s) { return !s || /example|sample|placeholder|lorem|הדוגמה|לדוגמה|דוגמא|примерн|образец|المثال|مثال|0{3,}/i.test(String(s)); }
   function renderVisit() {
     var dl = $("#hours"); dl.innerHTML = "";
     B.hours.forEach(function (h) {
       var dt = document.createElement("dt"), dd = document.createElement("dd");
-      dt.textContent = L(h.d); dd.textContent = L(h.h); dd.dir = typeof h.h === "string" ? "ltr" : "";
+      // times are isolated LTR inside the cell, so the cell itself keeps the page direction and every row aligns the same way
+      var v = document.createElement("bdi"); v.textContent = L(h.h); if (typeof h.h === "string") v.dir = "ltr";
+      dt.textContent = L(h.d); dd.appendChild(v);
       dl.appendChild(dt); dl.appendChild(dd);
     });
-    $("#addr").textContent = L(B.address);
+    // a demo never shows a fake street: placeholder addresses are hidden and only the city is shown
+    var addr = L(B.address), city = L(B.city);
+    $("#addr").textContent = addr && !isPlaceholder(addr) ? addr : (city || "");
+    $("#addr").hidden = !$("#addr").textContent;
     $("#dirLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(B.maps);
     var call = $("#callLink");
     // no phone yet: the call link is hidden entirely (no placeholder copy on the live site)
