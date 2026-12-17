@@ -27,6 +27,7 @@
       el.dataset.ta.split(";").forEach(function (pair) { var p = pair.split(":"); el.setAttribute(p[0], t(p[1])); });
     });
     document.title = L(B.name);
+    if ($("#chocH1")) $("#chocH1").textContent = L(B.name);
     $("#logoSub").textContent = L(B.logo.sub);
     $("#lang").value = lang;
     $("#rights").textContent = t("rights");
