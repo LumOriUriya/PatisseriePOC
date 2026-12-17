@@ -35,7 +35,7 @@ window.PRODUCTS = [
     desc: { he: "קרום קרמל, לב רך של וניל ורום.", en: "Caramel crust, soft vanilla-rum heart.", ru: "Карамельная корочка, нежная середина с ванилью и ромом.", ar: "قشرة كراميل وقلب طري بالفانيليا والروم." } },
   { id: "macarons", cat: "small", img: "img/macarons.jpg", price: 68,
     name: { he: "קופסת מקרונים · 8", en: "Macaron box · 8", ru: "Коробка макарон · 8", ar: "علبة ماكرون · 8" },
-    desc: { he: "וניל, פיסטוק, פטל, קרמל מלוח.", en: "Vanilla, pistachio, raspberry, salted caramel.", ru: "Ваниль, фисташка, малина, солёная карамель.", ar: "فانيليا، فستق، توت، كراميل مملح." } },
+    desc: { he: "פטל, ורד, תות ווניל.", en: "Raspberry, rose, strawberry and vanilla.", ru: "Малина, роза, клубника и ваниль.", ar: "توت العليق، ورد، فراولة وفانيليا." } },
   { id: "financier", cat: "small", img: "img/financier.jpg", price: 11,
     name: { he: "פיננסייה חמאה חומה", en: "Brown-butter financier", ru: "Финансье с ореховым маслом", ar: "فينانسييه بالزبدة البنية" },
     desc: { he: "שקדים, חמאה שחומה עד ריח של אגוזים.", en: "Almond, butter browned to a nutty finish.", ru: "Миндаль и масло, обжаренное до орехового аромата.", ar: "لوز وزبدة محمّرة بنكهة البندق." } },
@@ -66,6 +66,28 @@ window.PRODUCTS = [
   { id: "sufganiyot", cat: "morning", img: "img/sufganiyot.jpg", price: 14, seasonal: true,
     name: { he: "סופגניית ריבת פטל", en: "Raspberry sufganiyah", ru: "Суфгания с малиной", ar: "سوفغانية بمربى التوت" },
     desc: { he: "לחנוכה בלבד: בריוש, ריבת פטל ביתית.", en: "Hanukkah only: brioche, house raspberry jam.", ru: "Только на Хануку: бриошь, домашний малиновый джем.", ar: "للحانوكا فقط: بريوش ومربى توت منزلي." } }
+];
+
+/* the house collection: six entremets on the pedestal photo (labels on img/collection.webp, card photo img/house/<id>.webp) */
+window.HOUSE = [
+  { id: "miel", fr: "Miel", img: "img/house/miel.webp", price: 245,
+    name: { he: "דבש ומשמש", en: "Honey & apricot", ru: "Мёд и абрикос", ar: "عسل ومشمش" },
+    desc: { he: "אנטרמה החתימה: מוס וניל ודבש, לב משמש ופסיפלורה, דקואז שקדים. 8 מנות.", en: "The signature entremet: vanilla-honey mousse, apricot-passion heart, almond dacquoise. Serves 8.", ru: "Фирменный антреме: мусс ваниль-мёд, сердце из абрикоса и маракуйи, миндальный дакуаз. 8 порций.", ar: "كعكة البيت المميزة: موس الفانيليا والعسل، قلب المشمش وفاكهة الآلام، داكواز اللوز. 8 حصص." } },
+  { id: "citron", fr: "Citron", img: "img/house/citron.webp", price: 225,
+    name: { he: "לימון וטימין", en: "Lemon & thyme", ru: "Лимон и тимьян", ar: "ليمون وزعتر" },
+    desc: { he: "קרם לימון, טימין טרי ומרנג קלוי. 8 מנות.", en: "Lemon cream, fresh thyme, toasted meringue. Serves 8.", ru: "Лимонный крем, свежий тимьян, подрумяненная меренга. 8 порций.", ar: "كريمة ليمون، زعتر طازج وميرينغ محمّص. 8 حصص." } },
+  { id: "noisette", fr: "Noisette", img: "img/house/noisette.webp", price: 240,
+    name: { he: "שוקולד ואגוז לוז", en: "Chocolate & hazelnut", ru: "Шоколад и фундук", ar: "شوكولاتة وبندق" },
+    desc: { he: "מוס שוקולד מריר, פרלינה אגוזי לוז, ציפוי מראה. 8 מנות.", en: "Dark chocolate mousse, hazelnut praliné, mirror glaze. Serves 8.", ru: "Мусс из тёмного шоколада, пралине из фундука, зеркальная глазурь. 8 порций.", ar: "موس شوكولاتة داكنة، برالين البندق، طبقة لامعة. 8 حصص." } },
+  { id: "framboise", fr: "Framboise", img: "img/house/framboise.webp", price: 235,
+    name: { he: "פטל וליצ׳י", en: "Raspberry & lychee", ru: "Малина и личи", ar: "توت وليتشي" },
+    desc: { he: "מוס ליצ׳י וורד, לב פטל, פטל טרי. 8 מנות.", en: "Lychee-rose mousse, raspberry heart, fresh raspberries. Serves 8.", ru: "Мусс личи с розой, малиновое сердце, свежая малина. 8 порций.", ar: "موس الليتشي والورد، قلب التوت، توت طازج. 8 حصص." } },
+  { id: "vanille", fr: "Vanille", img: "img/house/vanille.webp", price: 220,
+    name: { he: "וניל וקרמל", en: "Vanilla & caramel", ru: "Ваниль и карамель", ar: "فانيليا وكراميل" },
+    desc: { he: "מוס וניל מדגסקר, קרמל מלוח, בסיס שקדים. 8 מנות.", en: "Madagascar vanilla mousse, salted caramel, almond base. Serves 8.", ru: "Мусс из мадагаскарской ванили, солёная карамель, миндальная основа. 8 порций.", ar: "موس فانيليا مدغشقر، كراميل مملح، قاعدة لوز. 8 حصص." } },
+  { id: "cafe", fr: "Café", img: "img/house/cafe.webp", price: 230,
+    name: { he: "קפה והל", en: "Coffee & cardamom", ru: "Кофе и кардамон", ar: "قهوة وهيل" },
+    desc: { he: "מוס אספרסו, גנאש הל, דיסק שוקולד. 8 מנות.", en: "Espresso mousse, cardamom ganache, chocolate disc. Serves 8.", ru: "Мусс эспрессо, ганаш с кардамоном, шоколадный диск. 8 порций.", ar: "موس إسبريسو، غاناش الهيل، قرص شوكولاتة. 8 حصص." } }
 ];
 
 /* the world tour: pastries that inspire the kitchen */
