@@ -1,4 +1,4 @@
-/* Generic behaviour: i18n, header, hero film + dust, scroll-scrubbed film, vitrine, world rail, order → WhatsApp, motion control. */
+/* Generic behaviour: i18n, header, vitrine, world rail, order → WhatsApp, chat button, motion control. The cake stage lives in stage.js. */
 (function () {
   var B = window.BRAND, html = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -34,6 +34,7 @@
     $("#sigPrice").textContent = price(B.signature.price);
     $("#motionLbl").textContent = motionOn() ? t("motionOff") : t("motionOn");
     $("#motionBtn").setAttribute("aria-pressed", motionOn() ? "false" : "true");
+    $("#chatBtn").href = wa(t("msgHello").replace(/,[^,]*$/, ""));
     renderGrid(); renderWorld(); renderVisit();
   }
   function price(n) {
@@ -42,7 +43,7 @@
   $("#lang").addEventListener("change", function () {
     lang = this.value; html.lang = lang; html.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
     try { localStorage.setItem("siteLang", lang); } catch (e) {}
-    apply(); onScroll();
+    apply(); onScroll(); if (window.STAGE) STAGE.refresh();
   });
 
   // internal links keep ?shop=
@@ -51,7 +52,7 @@
 
   /* ---------- header ---------- */
   var hdr = $("#hdr");
-  function hdrState() { hdr.classList.toggle("solid", window.scrollY > window.innerHeight * .6 && !inBuild()); }
+  function hdrState() { var c = $("#cake").getBoundingClientRect(); hdr.classList.toggle("solid", c.bottom < 90); }
   var burger = $("#burger"), drawer = $("#drawer");
   burger.addEventListener("click", function () {
     var o = drawer.classList.toggle("open"); burger.setAttribute("aria-expanded", o);
@@ -69,72 +70,11 @@
     ann[ai].classList.remove("on"); ai = (ai + 1) % ann.length; ann[ai].classList.add("on");
   }, 4200);
 
-  /* ---------- hero film ---------- */
-  var hv = $("#heroVideo");
-  var mobile = matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
-  hv.poster = mobile ? B.hero.posterM : B.hero.posterD;
-  hv.src = mobile ? B.hero.mobile : B.hero.desktop;
-  hv.addEventListener("error", function () { hv.removeAttribute("src"); hv.load(); });
   var atv = $("#atVideo");
   function syncVideos() {
-    [hv, atv].forEach(function (v) { if (motionOn()) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    if (motionOn()) { var p = atv.play(); if (p && p.catch) p.catch(function () {}); } else atv.pause();
   }
 
-  // gold flour dust in the hero, parting around the pointer
-  var dc = $("#dust"), dx = dc.getContext("2d"), dots = [], mouse = { x: -999, y: -999 }, DW, DH;
-  function dsize() { var r = dc.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); DW = r.width; DH = r.height; dc.width = DW * d; dc.height = DH * d; dx.setTransform(d, 0, 0, d, 0, 0); }
-  dsize();
-  for (var i = 0; i < 70; i++) dots.push({ x: Math.random() * DW, y: Math.random() * DH, r: .6 + Math.random() * 1.8, vy: -.15 - Math.random() * .35, vx: (Math.random() - .5) * .2, a: .2 + Math.random() * .5 });
-  $(".hero").addEventListener("pointermove", function (e) {
-    var r = dc.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-    if (motionOn()) hv.style.transform = "scale(1.06) translate(" + ((mouse.x / DW - .5) * -14) + "px," + ((mouse.y / DH - .5) * -10) + "px)";
-  });
-  $(".hero").addEventListener("pointerleave", function () { mouse.x = mouse.y = -999; });
-  function dustFrame() {
-    dx.clearRect(0, 0, DW, DH);
-    if (motionOn() && window.scrollY < DH) {
-      dots.forEach(function (d) {
-        var ddx = d.x - mouse.x, ddy = d.y - mouse.y, dist = Math.sqrt(ddx * ddx + ddy * ddy);
-        if (dist < 120) { d.x += ddx / dist * 2.2; d.y += ddy / dist * 2.2; }
-        d.x += d.vx; d.y += d.vy;
-        if (d.y < -10) { d.y = DH + 10; d.x = Math.random() * DW; }
-        dx.fillStyle = "rgba(240,214,160," + d.a + ")"; dx.beginPath(); dx.arc(d.x, d.y, d.r, 0, 7); dx.fill();
-      });
-    }
-    requestAnimationFrame(dustFrame);
-  }
-  requestAnimationFrame(dustFrame);
-
-  /* ---------- the film, scrubbed by scroll (eased so it glides) ---------- */
-  var build = $("#build"), steps = $$("#steps li"), fin = $("#buildFinal"), head = $("#filmHead"), dots = $$("#filmDots i");
-  function inBuild() { var r = build.getBoundingClientRect(); return r.top <= 0 && r.bottom >= window.innerHeight; }
-  function progress() {
-    if (!motionOn()) return 1;
-    var r = build.getBoundingClientRect(), span = build.offsetHeight - window.innerHeight;
-    return Math.min(1, Math.max(0, -r.top / span));
-  }
-  var TOTAL = 6 * 2.6 - 5 * .5, cur = 0, animating = false;
-  function chapterOf(p) { return Math.max(0, Math.min(5, Math.floor((p * TOTAL - .25) / 2.1))); }
-  function paintFilm(p) {
-    FILM.draw(p);
-    var ch = chapterOf(p), end = p >= .9;
-    steps.forEach(function (li, i) {
-      var on = motionOn() && i === ch && p > .04 && !end;
-      li.classList.toggle("on", on);
-      if (motionOn()) li.toggleAttribute("inert", !on); else li.removeAttribute("inert");
-    });
-    dots.forEach(function (d, i) { d.classList.toggle("on", i <= ch && p > .04); });
-    head.classList.toggle("off", motionOn() && p > .04);
-    fin.classList.toggle("on", end);
-  }
-  function loop() {
-    var target = progress();
-    cur += (target - cur) * (motionOn() ? .16 : 1);
-    if (Math.abs(target - cur) < .0004) cur = target;
-    paintFilm(cur);
-    if (cur !== target && isNear()) requestAnimationFrame(loop); else animating = false;
-  }
-  function isNear() { var r = build.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
   var pxEls = $$("[data-px]");
   function parallax() {
     pxEls.forEach(function (el) {
@@ -145,15 +85,8 @@
       el.style.transform = "scale(1.18) translateY(" + (k * -8).toFixed(2) + "%)";
     });
   }
-  function onScroll() {
-    hdrState(); parallax();
-    if (!window.FILM) return;
-    if (build.getBoundingClientRect().top < innerHeight * 2.5) FILM.start();
-    if (!isNear()) return;
-    if (!animating) { animating = true; requestAnimationFrame(loop); }
-  }
+  function onScroll() { hdrState(); parallax(); }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () { dsize(); if (window.FILM) { FILM.resize(); paintFilm(cur); } });
 
   /* ---------- vitrine ---------- */
   var cat = "all";
@@ -266,12 +199,10 @@
     try { localStorage.setItem("siteMotion", html.dataset.motion); } catch (e) {}
     $("#motionLbl").textContent = motionOn() ? t("motionOff") : t("motionOn");
     this.setAttribute("aria-pressed", motionOn() ? "false" : "true");
-    if (!motionOn()) hv.style.transform = "";
-    syncVideos(); parallax(); if (window.FILM) { cur = progress(); FILM.start(); paintFilm(cur); }
+    syncVideos(); parallax(); if (window.STAGE) STAGE.refresh();
   });
 
   apply();
   syncVideos();
-  if (window.FILM) { FILM.resize(); if (!motionOn()) { FILM.start(); cur = 1; } paintFilm(cur); }
   hdrState();
 })();

@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#24150f" />
+  <meta name="theme-color" content="#0e0a08" />
+  <link rel="preload" as="image" href="img/cake/l0.webp" type="image/webp" />
   <title>Miel Pâtisserie</title>
   <script>
     // language: ?lang= → saved choice → browser languages → English; direction follows; motion before paint
@@ -40,9 +41,9 @@
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" data-ta="aria-label:menu" aria-label="תפריט"><i></i><i></i><i></i></button>
       <a class="logo" href="#main" id="logo"><span class="logo-w" lang="fr" dir="ltr">MIEL</span><span class="logo-s" id="logoSub"></span></a>
       <nav class="nav" id="drawer" data-ta="aria-label:mainNav" aria-label="ניווט ראשי">
+        <a href="#cake" data-t="navBuild"></a>
+        <a href="#collection" data-t="navColl"></a>
         <a href="#vitrine" data-t="navVitrine"></a>
-        <a href="#build" data-t="navBuild"></a>
-        <a href="#world" data-t="navWorld"></a>
         <a href="#order" data-t="navOrder"></a>
         <a href="#visit" data-t="navVisit"></a>
       </nav>
@@ -60,23 +61,37 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- HERO FILM -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-media">
-        <video id="heroVideo" muted loop playsinline preload="metadata" data-ta="aria-label:heroVideo"></video>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <canvas id="dust" aria-hidden="true"></canvas>
-      </div>
-      <div class="hero-copy">
-        <p class="kicker" data-t="heroKicker"></p>
-        <h1 id="heroTitle" data-th="heroTitle"></h1>
-        <p class="hero-sub" data-t="heroSub"></p>
-        <div class="hero-cta">
-          <a class="btn btn-light" href="#vitrine" data-t="heroBtn1"></a>
-          <a class="link-light" href="#order" data-t="heroBtn2"></a>
+    <!-- THE CAKE: one photograph of the house entremet, layer by layer with the scroll -->
+    <section class="cake" id="cake" aria-labelledby="heroTitle">
+      <div class="cake-sticky">
+        <canvas id="cakeCanvas" role="img" data-ta="aria-label:cakeCanvas"></canvas>
+        <div class="cake-hero" id="cakeHero">
+          <p class="kicker" data-t="heroKicker"></p>
+          <h1 id="heroTitle" data-th="heroTitle"></h1>
+          <p class="hero-sub" data-t="heroSub"></p>
+          <div class="hero-cta">
+            <a class="btn btn-gold-line" href="#order" data-t="heroBtn2"></a>
+            <a class="link-light" href="#collection" data-t="heroBtn1"></a>
+          </div>
         </div>
+        <div class="cake-title" id="cakeTitle">
+          <p class="kicker" data-t="layersKicker"></p>
+          <h2 id="buildTitle" data-t="layersTitle"></h2>
+        </div>
+        <ol class="cake-labels" id="cakeLabels" data-ta="aria-label:layersList">
+          <li><span class="ll-n" data-t="lyCrown"></span><span class="ll-d" data-t="lyCrownD"></span></li>
+          <li><span class="ll-n" data-t="lyMousse"></span><span class="ll-d" data-t="lyMousseD"></span></li>
+          <li><span class="ll-n" data-t="lyHeart"></span><span class="ll-d" data-t="lyHeartD"></span></li>
+          <li><span class="ll-n" data-t="lySponge"></span><span class="ll-d" data-t="lySpongeD"></span></li>
+          <li><span class="ll-n" data-t="lyCrunch"></span><span class="ll-d" data-t="lyCrunchD"></span></li>
+        </ol>
+        <div class="cake-final" id="cakeFinal">
+          <h3 data-t="buildFinalT"></h3>
+          <p><span data-t="buildFinalD"></span> · <span class="price" id="sigPrice"></span></p>
+          <a class="btn btn-gold" href="#order" data-t="buildFinalBtn"></a>
+        </div>
+        <span class="scroll-hint" aria-hidden="true"><span data-t="scrollHint"></span><i></i></span>
       </div>
-      <span class="scroll-hint" aria-hidden="true"><span data-t="scrollHint"></span><i></i></span>
     </section>
 
     <!-- MARQUEE -->
@@ -87,31 +102,32 @@
       </div>
     </div>
 
-    <!-- FILM: real macro footage, scrubbed frame by frame by the scroll -->
-    <section class="film" id="build" aria-labelledby="buildTitle">
-      <div class="film-sticky">
-        <canvas id="film" role="img" data-ta="aria-label:buildCanvas"></canvas>
-        <div class="film-shade" aria-hidden="true"></div>
-        <div class="film-head" id="filmHead">
-          <p class="kicker" data-t="buildKicker"></p>
-          <h2 id="buildTitle" data-th="buildTitle"></h2>
-          <p class="film-sub" data-t="buildSub"></p>
+    <!-- THE HOUSE COLLECTION -->
+    <section class="coll" id="collection" aria-labelledby="collTitle">
+      <div class="coll-head">
+        <p class="kicker" data-t="collKicker"></p>
+        <h2 id="collTitle" data-t="collTitle"></h2>
+        <p class="coll-sub" data-t="collSub"></p>
+        <a class="btn btn-gold pill" href="#vitrine" data-t="collBtn"></a>
+      </div>
+      <div class="coll-wrap" tabindex="0" role="region" data-ta="aria-label:collRegion">
+        <figure class="coll-fig">
+          <img src="img/collection.webp" width="1440" height="720" loading="lazy" decoding="async" data-ta="alt:collAlt" alt="" />
+          <ul class="coll-labels">
+            <li style="--x:9.5%;--y:36%"><b lang="fr">Miel</b><span data-t="cl1"></span></li>
+            <li style="--x:25.8%;--y:28%"><b lang="fr">Citron</b><span data-t="cl2"></span></li>
+            <li style="--x:42.4%;--y:33%"><b lang="fr">Noisette</b><span data-t="cl3"></span></li>
+            <li style="--x:58.7%;--y:28%"><b lang="fr">Framboise</b><span data-t="cl4"></span></li>
+            <li style="--x:74.8%;--y:41%"><b lang="fr">Vanille</b><span data-t="cl5"></span></li>
+            <li style="--x:90.6%;--y:27%"><b lang="fr">Café</b><span data-t="cl6"></span></li>
+          </ul>
+        </figure>
+        <div class="coll-split">
+          <figure><img src="img/collection.webp" alt="" data-ta="alt:collAlt" loading="lazy" decoding="async" class="l" />
+            <ul class="coll-labels"><li style="--x:19%;--y:31%"><b lang="fr">Miel</b><span data-t="cl1"></span></li><li style="--x:51.6%;--y:21%"><b lang="fr">Citron</b><span data-t="cl2"></span></li><li style="--x:84.8%;--y:27%"><b lang="fr">Noisette</b><span data-t="cl3"></span></li></ul></figure>
+          <figure><img src="img/collection.webp" alt="" loading="lazy" decoding="async" class="r" />
+            <ul class="coll-labels"><li style="--x:17.4%;--y:21%"><b lang="fr">Framboise</b><span data-t="cl4"></span></li><li style="--x:49.6%;--y:38%"><b lang="fr">Vanille</b><span data-t="cl5"></span></li><li style="--x:81.2%;--y:19.5%"><b lang="fr">Café</b><span data-t="cl6"></span></li></ul></figure>
         </div>
-        <ol class="chapters" id="steps">
-          <li><span class="ch-n" aria-hidden="true">01</span><h3 data-t="c1t"></h3><p data-t="c1d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">02</span><h3 data-t="c2t"></h3><p data-t="c2d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">03</span><h3 data-t="c3t"></h3><p data-t="c3d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">04</span><h3 data-t="c4t"></h3><p data-t="c4d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">05</span><h3 data-t="c5t"></h3><p data-t="c5d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">06</span><h3 data-t="c6t"></h3><p data-t="c6d"></p></li>
-        </ol>
-        <div class="film-final" id="buildFinal">
-          <h3 data-t="buildFinalT"></h3>
-          <p><span data-t="buildFinalD"></span> · <span class="price" id="sigPrice"></span></p>
-          <a class="btn btn-light" href="#order" data-t="buildFinalBtn"></a>
-        </div>
-        <div class="film-dots" aria-hidden="true" id="filmDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="film-load" id="filmLoad" aria-hidden="true"><i></i></div>
       </div>
     </section>
 
@@ -166,7 +182,7 @@
 
     <!-- ORDER -->
     <section class="order" id="order" aria-labelledby="orderTitle">
-      <div class="order-img" aria-hidden="true"><img src="img/still-entremet.jpg" alt="" loading="lazy" data-px /></div>
+      <div class="order-img" aria-hidden="true"><img src="img/cake/assembled.jpg" alt="" loading="lazy" data-px /></div>
       <div class="order-copy">
         <p class="kicker" data-t="orderKicker"></p>
         <h2 id="orderTitle" data-t="orderTitle"></h2>
@@ -238,7 +254,9 @@
     </div>
     <p class="demo" data-t="demo"></p>
     <p class="demo" id="rights"></p>
+    <a class="chat" id="chatBtn" target="_blank" rel="noopener" data-ta="aria-label:chat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
   </footer>
+
 
   <dialog id="dlg" class="dlg" aria-labelledby="dlgTitle">
     <button type="button" class="dlg-x" id="dlgX" data-ta="aria-label:close" aria-label="סגירה"><span aria-hidden="true">×</span></button>
@@ -254,7 +272,7 @@
 
   <script src="brands.js"></script>
   <script src="i18n.js"></script>
-  <script src="film.js"></script>
+  <script src="stage.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

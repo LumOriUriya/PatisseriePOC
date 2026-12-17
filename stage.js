@@ -1,0 +1,179 @@
+/* The layered cake stage: one real photograph of the house entremet, cut into its layers.
+   Scroll assembles → shines → separates it into an exploded view with labelled layers (apricots fly out)
+   → holds → reassembles to the final card. Layers only ever close up from the photo, never open wider,
+   so nothing hidden in the photo is ever revealed. Motion off = the exploded view, still, with every label. */
+(function () {
+  var html = document.documentElement;
+  var stage = document.getElementById("cake"), sticky = stage && stage.querySelector(".cake-sticky");
+  if (!stage) return;
+  var cv = document.getElementById("cakeCanvas"), cx = cv.getContext("2d");
+  var heroEl = document.getElementById("cakeHero"), titleEl = document.getElementById("cakeTitle");
+  var finEl = document.getElementById("cakeFinal"), labels = [].slice.call(document.querySelectorAll("#cakeLabels li"));
+  var motionOn = function () { return html.dataset.motion !== "off"; };
+
+  // stage coordinates = the photo at 0.6 scale (1051 × 1402)
+  var LAY = [[243, 113, 565, 314], [219, 401, 581, 241], [256, 618, 541, 167], [251, 761, 547, 202], [216, 942, 580, 199], [230, 1118, 593, 167]];
+  var ASM = [528, 422, 328, 228, 119, 0];               // how far each layer moves down to sit on the next
+  var ANCHOR = [311, 508, 683, 843, 1023];              // label height on each food layer (exploded)
+  var EXP = { x0: 210, x1: 816, y0: 105, y1: 1290 }, ASB = { x0: 214, x1: 822, y0: 636, y1: 1290 };
+  var imgs = [], apricot = new Image(), ready = 0, started = false;
+  var shineC = document.createElement("canvas"), shineX = shineC.getContext("2d");
+
+  function start() {
+    if (started) return; started = true;
+    LAY.forEach(function (_, k) {
+      var im = new Image(); im.decoding = "async";
+      im.onload = function () { ready++; if (ready === LAY.length) { stage.classList.add("ready"); paint(cur); } };
+      im.src = "img/cake/l" + k + ".webp"; imgs[k] = im;
+    });
+    apricot.src = "img/cake/apricot.webp";
+  }
+
+  var W = 0, H = 0, DPR = 1;
+  function resize() {
+    var r = sticky.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+  }
+
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var seg = function (p, a, b) { return clamp((p - a) / (b - a), 0, 1); };
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+  // burst: apricot halves leave the crown on soft arcs
+  var BURST = [[-172, 470, .95, -40], [-140, 520, .8, 25], [-105, 430, 1, -15], [-70, 500, .85, 35], [-35, 520, .95, -30], [-8, 470, .8, 50], [-155, 330, .7, 10], [-25, 330, .75, -55], [-90, 560, .7, 20], [8, 380, .7, -20], [-188, 380, .75, 30]];
+
+  function layout(e, pFin) {
+    var wide = W >= 1100 && H >= 600, rtl = html.dir === "rtl";
+    var hdr = 104;
+    var heroBox = heroEl.getBoundingClientRect(), titleBox = titleEl.getBoundingClientRect(), sBox = sticky.getBoundingClientRect();
+    var heroOn = !motionOn() ? 1 : clamp(1 - seg(cur, .03, .1), 0, 1);
+    var topTitle = titleBox.bottom - sBox.top + 18;
+    var top = wide ? lerp(hdr + 24, topTitle, 1 - heroOn) : lerp(heroBox.bottom - sBox.top + 16, topTitle, 1 - heroOn);
+    var bottomReserve = lerp(wide ? 36 : 64, wide ? 190 : 210, pFin);
+    var availH = Math.max(160, H - top - bottomReserve);
+    var labelCol = wide ? Math.min(340, W * .26) : Math.max(118, W * .33), GAP = 30;
+    var cakeW = wide ? W * .42 : lerp(W * .84, W - labelCol - GAP - 16, e);
+    var box = { x0: lerp(ASB.x0, EXP.x0, e), x1: lerp(ASB.x1, EXP.x1, e), y0: lerp(ASB.y0, EXP.y0, e), y1: lerp(ASB.y1, EXP.y1, e) };
+    var bw = box.x1 - box.x0, bh = box.y1 - box.y0;
+    var s = Math.min(availH / bh, cakeW / bw) * (wide && motionOn() ? lerp(1, .84, heroOn) : 1);
+    var cxT;
+    if (wide) cxT = W / 2 + (rtl ? 1 : -1) * W * .06 * e + (rtl ? -1 : 1) * W * (motionOn() ? .1 : .02) * heroOn;
+    else { var half = (W - labelCol - GAP - 16) / 2; cxT = rtl ? lerp(W / 2, W - 8 - half, e) : lerp(W / 2, 8 + half, e); }
+    var cyT = top + availH / 2;
+    return { s: s, ox: cxT - (box.x0 + bw / 2) * s, oy: cyT - (box.y0 + bh / 2) * s, wide: wide, rtl: rtl, labelCol: labelCol };
+  }
+
+  var cur = 0;
+  function paint(p) {
+    if (!W) resize();
+    var still = !motionOn();
+    if (still) p = .66;
+    var e = ease(seg(p, .2, .5)) * (1 - ease(seg(p, .78, .92)));   // 0 assembled → 1 exploded → 0
+    var pFin = still ? 1 : seg(p, .9, .97);
+    var L = layout(e, pFin);
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    cx.clearRect(0, 0, W, H);
+    if (ready < LAY.length) return;
+
+    // floor glow + shadow under the base
+    var b = LAY[5], fx = L.ox + (b[0] + b[2] / 2) * L.s, fy = L.oy + (b[1] + b[3] * .78) * L.s;
+    var g = cx.createRadialGradient(fx, fy, 0, fx, fy, b[2] * .7 * L.s);
+    g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    cx.save(); cx.translate(fx, fy); cx.scale(1, .22); cx.translate(-fx, -fy);
+    cx.fillStyle = g; cx.beginPath(); cx.arc(fx, fy, b[2] * .7 * L.s, 0, 7); cx.fill(); cx.restore();
+
+    // layers, bottom first; each sits ASM[k]·(1-e) lower than in the photo
+    var shine = seg(p, .1, .22), lift = 0;
+    for (var k = LAY.length - 1; k >= 0; k--) {
+      var l = LAY[k], dy = ASM[k] * (1 - e);
+      var x = L.ox + l[0] * L.s, y = L.oy + (l[1] + dy) * L.s, w = l[2] * L.s, h = l[3] * L.s;
+      if (k === 0 && shine > 0 && shine < 1 && !still) {
+        drawShine(imgs[0], shine); cx.drawImage(shineC, x, y, w, h);
+      } else cx.drawImage(imgs[k], x, y, w, h);
+    }
+
+    // apricot burst
+    var bt = seg(p, .3, .62);
+    if (bt > 0 && bt < 1 && apricot.complete && !still) {
+      var c0x = 525, c0y = 205 + ASM[0] * (1 - e);
+      BURST.forEach(function (q, i) {
+        var t = clamp(bt * 1.15 - i * .02, 0, 1), te = 1 - Math.pow(1 - t, 3);
+        var a = q[0] * Math.PI / 180, R = q[1] * te;
+        var px = c0x + Math.cos(a) * R * 1.25, py = c0y + Math.sin(a) * R * .7 + 420 * t * t;
+        var out = seg(t, .62, 1), sc = q[2] * (.35 + .65 * te) * (1 - out), al = Math.min(1, t * 5) * (1 - seg(out, .6, 1));
+        if (sc <= .02) return;
+        if (!L.wide && Math.cos(a) * (L.rtl ? -1 : 1) > .5) return;   // keep the label column clear on phones
+        var sw = apricot.width * sc * L.s, sh = apricot.height * sc * L.s;
+        cx.save(); cx.globalAlpha = al;
+        cx.translate(L.ox + px * L.s, L.oy + py * L.s); cx.rotate((q[3] + 160 * te * (i % 2 ? 1 : -1)) * Math.PI / 180);
+        cx.drawImage(apricot, -sw / 2, -sh / 2, sw, sh); cx.restore();
+      });
+    }
+
+    // leader lines + labels
+    var labelX = L.wide ? (L.rtl ? L.ox + EXP.x0 * L.s - 48 : L.ox + EXP.x1 * L.s + 48) : (L.rtl ? 8 + L.labelCol : W - L.labelCol - 8);
+    cx.lineWidth = 1;
+    labels.forEach(function (li, i) {
+      var vis = still ? 1 : clamp((e - .3 - i * .11) / .2, 0, 1);
+      var l = LAY[i], ay = L.oy + (ANCHOR[i] + ASM[i] * (1 - e)) * L.s;
+      var edge = L.rtl ? L.ox + (l[0] + 8) * L.s : L.ox + (l[0] + l[2] - 8) * L.s;
+      var endX = L.rtl ? labelX + 4 : labelX - 10;
+      if (vis > 0) {
+        var gx = edge + (endX - edge) * vis;
+        cx.strokeStyle = "rgba(214,178,120," + (.85 * vis) + ")";
+        cx.beginPath(); cx.moveTo(edge, ay + .5); cx.lineTo(gx, ay + .5); cx.stroke();
+        cx.fillStyle = "rgba(214,178,120," + vis + ")";
+        cx.beginPath(); cx.arc(edge, ay + .5, 2.2, 0, 7); cx.fill();
+      }
+      li.style.opacity = vis;
+      li.style.transform = "translate(" + (L.rtl ? labelX - W : labelX) + "px," + (ay - (L.wide ? 13 : 9)) + "px)";
+      li.style.width = (L.wide ? 300 : L.labelCol) + "px";
+      li.classList.toggle("on", vis > .5);
+    });
+
+    heroEl.style.opacity = still ? 1 : clamp(1 - seg(p, .03, .075), 0, 1);
+    heroEl.toggleAttribute("inert", !still && p > .075);
+    titleEl.style.opacity = still ? 0 : seg(p, .085, .14);
+    finEl.classList.toggle("on", still || pFin > .4);
+    if (!still) finEl.toggleAttribute("inert", pFin <= .4); else finEl.removeAttribute("inert");
+  }
+
+  function drawShine(img, t) {
+    if (shineC.width !== img.naturalWidth) { shineC.width = img.naturalWidth; shineC.height = img.naturalHeight; }
+    var w = shineC.width, h = shineC.height;
+    shineX.globalCompositeOperation = "source-over"; shineX.clearRect(0, 0, w, h); shineX.drawImage(img, 0, 0);
+    shineX.globalCompositeOperation = "source-atop";
+    var x = -w * .4 + t * w * 1.8;
+    var g = shineX.createLinearGradient(x - w * .22, 0, x + w * .22, h * .35);
+    g.addColorStop(0, "rgba(255,236,190,0)"); g.addColorStop(.5, "rgba(255,240,205,.38)"); g.addColorStop(1, "rgba(255,236,190,0)");
+    shineX.fillStyle = g; shineX.fillRect(0, 0, w, h);
+  }
+
+  function progress() {
+    var r = stage.getBoundingClientRect(), span = stage.offsetHeight - window.innerHeight;
+    return span > 0 ? clamp(-r.top / span, 0, 1) : 0;
+  }
+  var target = 0, raf = 0;
+  function loop() {
+    raf = 0;
+    cur += (target - cur) * .18;
+    if (Math.abs(target - cur) < .0005) cur = target;
+    paint(cur);
+    if (cur !== target) raf = requestAnimationFrame(loop);
+  }
+  function onScroll() {
+    var r = stage.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > window.innerHeight * 2) return;
+    start();
+    target = progress();
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { resize(); paint(cur); });
+  window.STAGE = { refresh: function () { resize(); cur = target = progress(); paint(cur); } };
+  start(); resize(); target = cur = progress(); paint(cur);
+})();
