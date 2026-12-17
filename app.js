@@ -160,7 +160,7 @@
   function renderGrid() {
     var g = $("#grid"); g.innerHTML = "";
     PRODUCTS.filter(function (p) { return cat === "all" || p.cat === cat; }).forEach(function (p) {
-      var li = document.createElement("li"); li.className = "card reveal";
+      var li = document.createElement("li"); li.className = "card";
       li.innerHTML = '<div class="card-img"><img src="' + p.img + '" alt="" loading="lazy" />' + (p.seasonal ? '<span class="badge"></span>' : "") + "</div>" +
         '<h3><button type="button" class="card-link"></button></h3><p></p><span class="price"></span>';
       $(".card-link", li).textContent = L(p.name);
@@ -204,7 +204,7 @@
     WORLD.forEach(function (w) {
       var li = document.createElement("li");
       li.innerHTML = '<figure><div class="w-img"><img src="' + w.img + '" alt="" loading="lazy" /></div><figcaption><span class="w-c"></span><h3></h3><p></p></figcaption></figure>';
-      $(".w-c", li).textContent = L(w.c); $("h3", li).textContent = L(w.n); $("p", li).textContent = L(w.l);
+      $(".w-c", li).textContent = L(w.c).split(" · ").reverse().join(html.lang === "ar" ? "، " : ", "); $("h3", li).textContent = L(w.n); $("p", li).textContent = L(w.l);
       r.appendChild(li);
     });
   }
@@ -258,7 +258,7 @@
       (function f(now) { var k = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
     });
   }, { threshold: .4 }) : null;
-  if (sio) sio.observe($(".stats"));
+  if (sio && $(".stats")) sio.observe($(".stats"));
 
   /* ---------- one motion control ---------- */
   $("#motionBtn").addEventListener("click", function () {
