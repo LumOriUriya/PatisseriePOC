@@ -94,6 +94,39 @@
       </div>
     </section>
 
+    <!-- SWITCH B: the chocolate film (real macro footage scrubbed by the scroll); the hero switch picks cake or chocolate -->
+    <section class="film" id="build" aria-labelledby="chocTitle" hidden>
+      <div class="film-sticky">
+        <canvas id="film" role="img" data-ta="aria-label:buildCanvas"></canvas>
+        <div class="film-shade" aria-hidden="true"></div>
+        <div class="film-head" id="filmHead">
+          <p class="kicker" data-t="buildKicker"></p>
+          <h2 id="chocTitle" data-th="buildTitle"></h2>
+          <p class="film-sub" data-t="buildSub"></p>
+        </div>
+        <ol class="chapters" id="steps">
+          <li><span class="ch-n" aria-hidden="true">01</span><h3 data-t="c1t"></h3><p data-t="c1d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">02</span><h3 data-t="c2t"></h3><p data-t="c2d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">03</span><h3 data-t="c3t"></h3><p data-t="c3d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">04</span><h3 data-t="c4t"></h3><p data-t="c4d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">05</span><h3 data-t="c5t"></h3><p data-t="c5d"></p></li>
+          <li><span class="ch-n" aria-hidden="true">06</span><h3 data-t="c6t"></h3><p data-t="c6d"></p></li>
+        </ol>
+        <div class="film-final" id="buildFinal">
+          <h3 data-choc="finT"></h3>
+          <p><span data-choc="finD"></span> · <span class="price" id="chocPrice"></span></p>
+          <a class="btn btn-gold" href="#order" data-choc="finBtn"></a>
+        </div>
+        <div class="film-dots" aria-hidden="true" id="filmDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="film-load" id="filmLoad" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <div class="hero-switch" id="heroSwitch" role="radiogroup">
+      <button type="button" role="radio" data-mode="cake"></button>
+      <button type="button" role="radio" data-mode="choc"></button>
+    </div>
+
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true" lang="fr" dir="ltr">
       <div class="mq-track">
@@ -274,5 +307,7 @@
   <script src="i18n.js"></script>
   <script src="stage.js"></script>
   <script src="app.js"></script>
+  <script src="film.js"></script>
+  <script src="choc.js"></script>
 </body>
 </html>
