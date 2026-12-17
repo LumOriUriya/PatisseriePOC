@@ -49,8 +49,8 @@ html[lang="ar"] .btn { letter-spacing: 0; }
 .hdr.solid { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
 .hdr.solid::before { opacity: 0; }
 .promo { position: relative; background: var(--cocoa); color: var(--on-dark); text-align: center; font-size: 13.5px; height: 34px; overflow: hidden; }
-.announce p { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
-.announce p.on { opacity: 1; transform: none; }
+.announce p { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px; opacity: 0; transition: opacity .35s; }
+.announce p.on { opacity: 1; transition-delay: .35s; }   /* the outgoing line is gone before the next one fades in */
 .hdr-row { position: relative; display: flex; align-items: center; gap: 28px; height: 70px; padding: 0 clamp(16px, 4vw, 48px); }
 .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
 .logo-w { font: 500 30px/1 "Cormorant Garamond", serif; letter-spacing: .32em; margin-inline-end: -.32em; }
@@ -136,7 +136,7 @@ html[data-motion="off"] .film-dots { display: none; }
 .sec-head p:not(.kicker) { color: var(--muted); max-width: 560px; }
 
 /* VITRINE */
-.vitrine { padding: 120px 0 90px; background: var(--paper); }
+.vitrine { padding: 72px 0 90px; background: var(--paper); }
 .cats { max-width: 1280px; margin: 0 auto 34px; padding: 0 clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 10px; }
 .cats button { background: none; border: 1px solid var(--line); color: var(--ink); padding: 10px 18px; font: 15px var(--body); cursor: pointer; border-radius: 40px; }
 .cats button[aria-pressed="true"] { background: var(--cocoa); border-color: var(--cocoa); color: #fff; }
@@ -284,6 +284,7 @@ html[data-motion="off"] *, html[data-motion="off"] *::before { transition-durati
   .card p { font-size: 13.5px; }
   .stats dd { font-size: 40px; }
   .vitrine, .world { padding: 80px 0 64px; }
+  .vitrine { padding-top: 56px; }
   .mq-track { font-size: 24px; }
 }
 @media (max-width: 360px) {
@@ -442,9 +443,10 @@ html[dir="rtl"] .cake-hero, .cake-hero { text-shadow: 0 2px 18px rgba(0,0,0,.65)
     background: linear-gradient(to right, rgba(11,8,6,.88) 0%, rgba(11,8,6,.72) 26%, rgba(11,8,6,0) 46%); }
   html[dir="rtl"] .cake-sticky::after { background: linear-gradient(to left, rgba(11,8,6,.88) 0%, rgba(11,8,6,.72) 26%, rgba(11,8,6,0) 46%); }
   .cake-sticky:has(#cakeHero[inert])::after { opacity: 0; }
-  /* frame the tower in the free space beside the cake: LTR it stands right of the cake; RTL the photo is mirrored so it stands left of it */
+  /* frame the tower in the free space beside the cake. LTR: the cake is right of centre, the tower stands left of it.
+     RTL: never mirror the street; the photo is shifted so the tower (48% across the photo) lands at about 63% of the screen, between the cake and the headline */
   .cake-sticky::before { background-size: auto, auto, auto 115%; background-position: 0 0, 0 0, 80% 40%; }
-  html[dir="rtl"] .cake-sticky::before { transform: scaleX(-1); }
+  html[dir="rtl"] .cake-sticky::before { background-size: auto, auto, auto 120%; background-position: 0 0, 0 0, min(0px, calc(63vw - 102.4vh)) 40%; }
 }
 @media (max-aspect-ratio: 9/10) { .cake-sticky::before { background-image: linear-gradient(180deg, rgba(11,8,6,.78) 0%, rgba(11,8,6,.62) 38%, rgba(11,8,6,0) 56%, rgba(11,8,6,0) 74%, rgba(11,8,6,.8) 100%), linear-gradient(rgba(11,8,6,.72), rgba(11,8,6,.72)), url("img/cafe4k-m.webp?v=3"); background-position: center 30%; } }
 #cakeCanvas { z-index: 1; }
@@ -474,3 +476,29 @@ html[dir="rtl"] .hl .hl-n { direction: rtl; }
   .coll-split img.r { clip-path: inset(12.5% 0 12.5% 50%); }
   .coll-split { gap: 34px; margin-top: 30px; }
 }
+
+/* ===== design review 1 fixes (2026-12-17) ===== */
+/* one button shape: every button and header control is a pill, at least 44px tall */
+.btn, .btn-gold, .btn-gold-line, .btn-sm, .hdr .btn-sm, .signin, .lang, .motion, .visit .btn { border-radius: 999px; min-height: 44px; }
+.btn, .btn-gold { padding: 0 28px; }
+.signin { padding: 0 16px; }
+.lang { padding: 6px 12px; }
+.btn:focus-visible, .signin:focus-visible, .lang:focus-visible, .motion:focus-visible { border-radius: 999px; }
+/* the atelier: one line of copy instead of a big-number stat row */
+.at-line { margin: 34px 0 0; padding-top: 24px; border-top: 1px solid #4a3328; font: italic 400 clamp(22px, 2vw, 28px)/1.4 "Cormorant Garamond", var(--head); color: var(--gold); max-width: 480px; }
+html[lang="he"] .at-line, html[lang="ar"] .at-line { font-style: normal; font-family: var(--head); font-size: clamp(20px, 1.8vw, 24px); }
+html[lang="ru"] .at-line { font-size: clamp(20px, 1.8vw, 25px); }
+/* the widened last vitrine card keeps its neighbours' height */
+.card.wide .card-img { aspect-ratio: auto; }
+/* pick-up date list in the page language */
+.form .date-sel { font: 16px var(--body); min-height: 48px; padding: 0 14px; border: 1px solid #6d5c4e; background: #0f0b08; color: var(--ink); color-scheme: dark; border-radius: 0; }
+.form .date-sel option { background: #0f0b08; color: var(--ink); }
+/* phones: a bigger hero headline, and the chat button lifted clear of the hero switch and of headlines */
+@media (max-width: 600px) {
+  .cake-hero h1, html[lang="he"] .cake-hero h1, html[lang="ar"] .cake-hero h1 { font-size: clamp(34px, 9vw, 44px); }
+  .chat { width: 48px; height: 48px; inset-inline-end: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); transition: transform .2s, background .2s, bottom .3s; }
+  html.sw-on .chat { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+/* the visit block never pushes past a 360px phone (long Russian day names) */
+.visit-copy, .visit-cols > div { min-width: 0; max-width: 100%; }
+@media (max-width: 420px) { .hours { width: auto; gap: 8px 16px; } .hours dd { white-space: nowrap; } }

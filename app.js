@@ -37,7 +37,7 @@
     $("#motionLbl").textContent = motionOn() ? t("motionOff") : t("motionOn");
     $("#motionBtn").setAttribute("aria-pressed", motionOn() ? "false" : "true");
     $("#chatBtn").href = wa(t("msgHello").replace(/,[^,]*$/, ""));
-    renderGrid(); renderWorld(); renderVisit(); renderHouse(); renderContact();
+    renderGrid(); renderWorld(); renderVisit(); renderHouse(); renderContact(); renderDates();
   }
   // products added in the admin without a translation stay Hebrew (lang="he")
   function heOnly(o) { return lang !== "he" && o && typeof o === "object" && !o[lang]; }
@@ -112,7 +112,20 @@
       g.appendChild(li);
     });
     observeReveals();
+    fillLastRow();
   }
+  // no orphan row: the last card widens to fill the row, at the same height as its neighbours
+  function fillLastRow() {
+    var g = $("#grid"), cards = $$(".card", g); if (!cards.length) return;
+    cards.forEach(function (c) { c.style.gridColumn = ""; c.classList.remove("wide"); $(".card-img", c).style.height = ""; });
+    var cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length, r = cards.length % cols;
+    if (cols < 2 || !r) return;
+    var last = cards[cards.length - 1], h = $(".card-img", cards[0]).offsetHeight;
+    last.style.gridColumn = "span " + (cols - r + 1); last.classList.add("wide");
+    $(".card-img", last).style.height = h + "px";
+  }
+  var fillT = 0;
+  window.addEventListener("resize", function () { clearTimeout(fillT); fillT = setTimeout(fillLastRow, 120); });
   $$("#cats button").forEach(function (b) {
     b.addEventListener("click", function () {
       cat = b.dataset.cat;
@@ -222,14 +235,26 @@
   $("#wNext").addEventListener("click", function () { railBy(1); });
 
   /* ---------- order form → WhatsApp ---------- */
+  // pick-up date: a list of the next 30 days from 48 hours ahead, written in the page language (a native date field shows the browser's yyyy-mm-dd)
   var fDate = $("#fDate");
-  var min = new Date(Date.now() + 48 * 3600 * 1000);
-  fDate.min = min.toISOString().slice(0, 10);
+  function renderDates() {
+    var keep = fDate.value, loc = lang === "he" ? "he-IL" : lang === "ar" ? "ar-u-nu-latn" : lang;
+    fDate.innerHTML = "";
+    var o0 = document.createElement("option"); o0.value = ""; o0.textContent = t("fDatePh"); fDate.appendChild(o0);
+    var d0 = new Date(Date.now() + 48 * 3600 * 1000);
+    for (var i = 0; i < 30; i++) {
+      var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i), o = document.createElement("option");
+      o.value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      o.textContent = d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long" });
+      fDate.appendChild(o);
+    }
+    fDate.value = keep;
+  }
   $("#orderForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = new FormData(this);
     var lines = [t("msgHello"), t("msgFlavor") + ": " + t(f.get("flavor")), t("msgSize") + ": " + t(f.get("size"))];
-    if (f.get("date")) lines.push(t("msgDate") + ": " + f.get("date"));
+    if (f.get("date")) lines.push(t("msgDate") + ": " + fDate.options[fDate.selectedIndex].textContent);
     if (f.get("note")) lines.push(t("msgNote") + ": " + f.get("note"));
     window.open(wa(lines.join("\n")), "_blank", "noopener");
   });
@@ -245,8 +270,9 @@
     $("#addr").textContent = L(B.address);
     $("#dirLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(B.maps);
     var call = $("#callLink");
-    if (B.phone) { call.href = "tel:" + B.phone.replace(/[^\d+]/g, ""); call.hidden = false; $("#phoneDemo").hidden = true; }
-    else { call.hidden = true; call.removeAttribute("href"); $("#phoneDemo").hidden = false; }
+    // no phone yet: the call link is hidden entirely (no placeholder copy on the live site)
+    if (B.phone) { call.href = "tel:" + B.phone.replace(/[^\d+]/g, ""); call.hidden = false; }
+    else { call.hidden = true; call.removeAttribute("href"); }
   }
 
   /* ---------- reveals + counters ---------- */
@@ -254,16 +280,6 @@
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function observeReveals() { $$(".reveal:not(.in)").forEach(function (el) { if (io) io.observe(el); else el.classList.add("in"); }); }
-  var counted = false;
-  var sio = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting || counted) return; counted = true;
-    if (!motionOn()) return;
-    $$(".stats .num").forEach(function (el) {
-      var to = +el.dataset.to, t0 = performance.now();
-      (function f(now) { var k = Math.min(1, (now - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
-    });
-  }, { threshold: .4 }) : null;
-  if (sio) sio.observe($(".stats"));
 
   /* ---------- one motion control ---------- */
   $("#motionBtn").addEventListener("click", function () {

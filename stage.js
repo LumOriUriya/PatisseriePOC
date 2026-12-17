@@ -44,8 +44,9 @@
   var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
 
-  // burst: apricot halves leave the crown on soft arcs
-  var BURST = [[-172, 470, .95, -40], [-140, 520, .8, 25], [-105, 430, 1, -15], [-70, 500, .85, 35], [-35, 520, .95, -30], [-8, 470, .8, 50], [-155, 330, .7, 10], [-25, 330, .75, -55], [-90, 560, .7, 20], [8, 380, .7, -20], [-188, 380, .75, 30]];
+  // burst: three apricot halves leave the crown on one shared arc, always toward the side away from the labels
+  // [angle for LTR (labels on the right, so they fly left), reach, scale, spin]
+  var BURST = [[-168, 420, .95, -30], [-156, 360, .85, 20], [-144, 300, .8, -15]];
 
   function layout(e, pFin) {
     var wide = W >= 1100 && H >= 600, rtl = html.dir === "rtl";
@@ -86,6 +87,12 @@
     g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
     cx.save(); cx.translate(fx, fy); cx.scale(1, .22); cx.translate(-fx, -fy);
     cx.fillStyle = g; cx.beginPath(); cx.arc(fx, fy, b[2] * .7 * L.s, 0, 7); cx.fill(); cx.restore();
+    // soft contact shadow right under the board, so the cake sits on something
+    var cy2 = L.oy + (b[1] + b[3] * .9) * L.s, rx = b[2] * .5 * L.s;
+    var g2 = cx.createRadialGradient(fx, cy2, 0, fx, cy2, rx);
+    g2.addColorStop(0, "rgba(0,0,0,.7)"); g2.addColorStop(.6, "rgba(0,0,0,.35)"); g2.addColorStop(1, "rgba(0,0,0,0)");
+    cx.save(); cx.translate(fx, cy2); cx.scale(1, .09); cx.translate(-fx, -cy2);
+    cx.fillStyle = g2; cx.beginPath(); cx.arc(fx, cy2, rx, 0, 7); cx.fill(); cx.restore();
 
     // layers, bottom first; each sits ASM[k]·(1-e) lower than in the photo
     var shine = seg(p, .1, .22), lift = 0;
@@ -100,15 +107,18 @@
     // apricot burst
     var bt = seg(p, .3, .62);
     if (bt > 0 && bt < 1 && apricot.complete && !still) {
-      var c0x = 525, c0y = 205 + ASM[0] * (1 - e);
+      var c0x = 525, c0y = 205 + ASM[0] * (1 - e), sB = sticky.getBoundingClientRect();
+      // rectangles the fruit must never cross: the section title and every label (screen coords relative to the stage)
+      var keepOut = [titleEl].concat(labels).map(function (el) { var r = el.getBoundingClientRect(); return { x0: r.left - sB.left - 12, x1: r.right - sB.left + 12, y0: r.top - sB.top - 12, y1: r.bottom - sB.top + 12 }; });
       BURST.forEach(function (q, i) {
-        var t = clamp(bt * 1.15 - i * .02, 0, 1), te = 1 - Math.pow(1 - t, 3);
-        var a = q[0] * Math.PI / 180, R = q[1] * te;
+        var t = clamp(bt * 1.15 - i * .04, 0, 1), te = 1 - Math.pow(1 - t, 3);
+        var a = (L.rtl ? 180 - q[0] : q[0]) * Math.PI / 180, R = q[1] * te;
         var px = c0x + Math.cos(a) * R * 1.25, py = c0y + Math.sin(a) * R * .7 + 420 * t * t;
         var out = seg(t, .62, 1), sc = q[2] * (.35 + .65 * te) * (1 - out), al = Math.min(1, t * 5) * (1 - seg(out, .6, 1));
         if (sc <= .02) return;
-        if (!L.wide && Math.cos(a) * (L.rtl ? -1 : 1) > .5) return;   // keep the label column clear on phones
         var sw = apricot.width * sc * L.s, sh = apricot.height * sc * L.s;
+        var ax = L.ox + px * L.s, ay0 = L.oy + py * L.s, hr = Math.max(sw, sh) / 2;
+        if (keepOut.some(function (k) { return ax + hr > k.x0 && ax - hr < k.x1 && ay0 + hr > k.y0 && ay0 - hr < k.y1; })) return;
         cx.save(); cx.globalAlpha = al;
         cx.translate(L.ox + px * L.s, L.oy + py * L.s); cx.rotate((q[3] + 160 * te * (i % 2 ? 1 : -1)) * Math.PI / 180);
         cx.drawImage(apricot, -sw / 2, -sh / 2, sw, sh); cx.restore();
