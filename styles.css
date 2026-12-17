@@ -289,3 +289,8 @@ html[data-motion="off"] *, html[data-motion="off"] *::before { transition-durati
   .grid { grid-template-columns: 1fr; }
   .lang { max-width: 96px; }
 }
+
+/* phone tap targets: logo and language picker at least 44px tall */
+.logo { padding-block: 10px; }
+.lang { min-height: 44px; }
+.order-img img { object-position: 50% 38%; }
