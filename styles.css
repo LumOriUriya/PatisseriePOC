@@ -432,8 +432,8 @@ html[dir="rtl"] .coll-labels span { direction: rtl; }
 
 /* a quiet Paris evening behind the cake: real photo (Trocadero, CC BY 2.0), sepia, blurred, dim */
 .cake-sticky::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11,8,6,.55) 0%, rgba(11,8,6,0) 22%, rgba(11,8,6,0) 62%, rgba(11,8,6,.92) 100%),
+  background: linear-gradient(180deg, rgba(11,8,6,.5) 0%, rgba(11,8,6,0) 18%, rgba(11,8,6,0) 70%, rgba(11,8,6,.85) 100%),
               url("img/paris-night-d.webp") center 30% / cover no-repeat;
-  opacity: .74; }
-@media (max-aspect-ratio: 9/10) { .cake-sticky::before { background-image: linear-gradient(180deg, rgba(11,8,6,.6) 0%, rgba(11,8,6,0) 25%, rgba(11,8,6,0) 60%, rgba(11,8,6,.92) 100%), url("img/paris-night-m.webp"); background-position: center 20%; } }
+  opacity: .85; }
+@media (max-aspect-ratio: 9/10) { .cake-sticky::before { background-image: linear-gradient(180deg, rgba(11,8,6,.82) 0%, rgba(11,8,6,.7) 36%, rgba(11,8,6,0) 56%, rgba(11,8,6,0) 72%, rgba(11,8,6,.85) 100%), url("img/paris-night-m.webp"); background-position: center 20%; } }
 #cakeCanvas { z-index: 1; }
