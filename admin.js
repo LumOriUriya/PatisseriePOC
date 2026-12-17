@@ -169,7 +169,7 @@
 
   // ---------- site settings (no logo upload on purpose) ----------
   const settingsTable = () => sb.schema(D.schema).from("settings");
-  const SK = ["phone", "whatsapp", "email", "instagram", "facebook"];
+  const SK = ["phone", "whatsapp", "email", "instagram", "facebook", "address"];
   let sData = {};
   $("settingsBtn").onclick = async () => {
     $("setMsg").textContent = "טוען…";
@@ -177,7 +177,7 @@
     $("setMsg").textContent = error ? "טבלת ההגדרות עוד לא קיימת: צריך להריץ את supabase/setup.sql" : "";
     sData = data?.data || {};
     const v = { ...B, ...sData };
-    SK.forEach((k) => ($("s_" + k).value = v[k] || ""));
+    SK.forEach((k) => ($("s_" + k).value = typeof v[k] === "string" ? v[k] : ""));   // the built-in address is per-language and a demo placeholder: the field starts empty
     $("setDlg").showModal();
   };
   $("setCancel").onclick = () => $("setDlg").close();

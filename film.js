@@ -9,7 +9,7 @@
   var loadBar = document.querySelector("#filmLoad i");
 
   function pickSet() { return (innerWidth / innerHeight < 0.9) ? "m" : "d"; }
-  function src(i) { return "seq/" + set + "/" + String(i + 1).padStart(3, "0") + ".webp"; }
+  function src(i) { return "seq/" + set + "/" + String(i + 1).padStart(3, "0") + ".webp?v=2"; }
 
   function start() {
     var s = pickSet();
@@ -45,6 +45,7 @@
     lastIdx = -1;
   }
 
+  // chapter 03 frames (64-102) are graded offline: the magenta / bright red backdrop is shifted to oxblood so it belongs to the brown film
   // hard cuts between chapters: the source crossfades (chocolate into a magenta strawberry, strawberry into cocoa) read as slime,
   // so each crossfade frame shows the last clean frame before it or the first clean frame after it (1-based frame numbers)
   // [first, last, cut point]: the cut lands where the chapter caption changes (choc.js chapterOf), so picture and words switch together
@@ -58,8 +59,16 @@
     // phones: the portrait cut of chapter 02 (frames 40-64) is a brown smear with a pale blob, so chapters 01-02 share the
     // falling-chocolate shot (frames 1-34) played at half speed instead
     if (set === "m" && n <= 64) n = 1 + Math.round((n - 1) * 33 / 63);
+    // phones: chapter 05 "the cut" (frames 130-161) opens and closes on a soft cocoa blur, so it plays only the sharp
+    // knife-in-the-cake stretch (138-152); draw() frames it on the knife edge
+    if (set === "m" && n >= 130 && n <= 161) n = 138 + Math.round((n - 130) * 14 / 31);
+    // the film ends on its sharpest frame of the finished cake (189) instead of the softer dusting frames after it
+    if (n > SHARPEST) n = SHARPEST;
     return n - 1;
   }
+  var SHARPEST = 189;
+  // horizontal focus per frame (object-position x): phones look at the knife edge during the cut
+  function focusX(i) { var n = i + 1; return set === "m" && n >= 138 && n <= 152 ? 0.7 : 0.5; }
 
   function nearest(i) {
     if (frames[i]) return frames[i];
@@ -83,7 +92,7 @@
     var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(W / iw, H / ih);
     var dw = iw * s, dh = ih * s;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.drawImage(im, (W - dw) * focusX(idx), (H - dh) / 2, dw, dh);
   }
 
   window.FILM = { draw: draw, resize: resize, start: start, chapters: 6 };

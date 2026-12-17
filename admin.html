@@ -113,7 +113,8 @@
         <label>דוא״ל<input id="s_email" dir="ltr" type="email" autocomplete="off" /></label>
         <label>אינסטגרם (כתובת מלאה)<input id="s_instagram" dir="ltr" type="url" placeholder="https://instagram.com/…" /></label>
         <label>פייסבוק (כתובת מלאה)<input id="s_facebook" dir="ltr" type="url" placeholder="https://facebook.com/…" /></label>
-        <p class="hint muted">כתובת, שעות פתיחה ולוגו מוגדרים בקוד האתר בארבע שפות; לשינוי שלהם פנו ל-Lumou.</p>
+        <label>כתובת החנות (רחוב ומספר, עיר)<input id="s_address" autocomplete="off" placeholder="ריק = מוצגת העיר בלבד" /></label>
+        <p class="hint muted">שעות פתיחה ולוגו מוגדרים בקוד האתר בארבע שפות; לשינוי שלהם פנו ל-Lumou.</p>
       </div>
       <p class="msg" id="setMsg" role="status"></p>
       <div class="dlg-actions">
@@ -127,8 +128,8 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-  <script src="brands.js"></script>
+  <script src="brands.js?v=dr2"></script>
   <script src="db.js"></script>
-  <script src="admin.js"></script>
+  <script src="admin.js?v=dr2"></script>
 </body>
 </html>
