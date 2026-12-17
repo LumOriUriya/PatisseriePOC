@@ -434,7 +434,7 @@ html[dir="rtl"] .coll-labels span { direction: rtl; }
 .cake-sticky::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(11,8,6,.5) 0%, rgba(11,8,6,0) 16%, rgba(11,8,6,0) 70%, rgba(11,8,6,.85) 100%),
               linear-gradient(rgba(11,8,6,.5), rgba(11,8,6,.5)),
-              url("img/cafe4k-d.webp") center 45% / cover no-repeat; }
+              url("img/cafe4k-d.webp?v=2") center 45% / cover no-repeat; }
 html[dir="rtl"] .cake-hero, .cake-hero { text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.5); }
 @media (min-aspect-ratio: 9/10) {
   .cake-sticky::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .5s;
