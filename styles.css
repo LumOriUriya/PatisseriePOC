@@ -205,6 +205,7 @@ html[lang="ar"] .rail .w-c, html[lang="he"] .rail .w-c { letter-spacing: 0; font
 .form .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; max-width: 420px; }
 .form .row label { font-weight: 500; }
 .form input[type="date"], .form input[type="text"] { font: 16px var(--body); padding: 12px 14px; border: 1px solid #a8998a; background: #fff; color: var(--ink); }
+.form input::placeholder { color: #6b6158; opacity: 1; }
 .hint { font-size: 14px; color: var(--muted); margin-top: 12px; }
 
 /* VISIT */
@@ -325,6 +326,7 @@ html[lang="he"] .btn.pill, html[lang="ar"] .btn.pill { letter-spacing: .02em; fo
 .form fieldset input:checked + span { background: var(--gold); color: #1a120c; border-color: var(--gold); }
 .form fieldset input:focus-visible + span { outline-color: var(--gold); }
 .form input[type="date"], .form input[type="text"] { background: #0f0b08; border-color: #6d5c4e; color: var(--ink); color-scheme: dark; }
+.form input::placeholder { color: #a39482; opacity: 1; } /* 6.6:1 on the dark field */
 .card:has(.card-link:focus-visible) { outline-color: var(--gold); }
 .vitrine { background: var(--paper); }
 .world { background: var(--cream); }
@@ -544,3 +546,9 @@ html[dir="rtl"] .visit-img::after { background: linear-gradient(-90deg, rgba(20,
   .coll-split .hl-p { display: block; font-size: 12px; }
 }
 .cake-hero h1 .tl, .film-head h2 .tl { display: block; text-wrap: balance; }
+
+/* marquee: decorative (aria-hidden), stops with the motion button and under reduced motion */
+@media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } }
+/* no single-word last lines */
+p, figcaption { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
