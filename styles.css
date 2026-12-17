@@ -430,10 +430,11 @@ html[dir="rtl"] .coll-labels span { direction: rtl; }
 @media (max-width: 420px) { .hero-switch button { padding: 0 14px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .hero-switch { transition: none; } }
 
-/* Paris at sunset behind the cake: real 4K photo (Eiffel Tower from Tour Montparnasse, Getfunky, CC BY 2.0), sharp, not dimmed */
+/* a Paris café street with the Eiffel Tower far away: real 5K photo (Rue Saint-Dominique, Gadjo_Niglo, CC BY 2.0), sepia, sharp, dimmed by a scrim (never blurred) */
 .cake-sticky::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11,8,6,.45) 0%, rgba(11,8,6,0) 16%, rgba(11,8,6,0) 74%, rgba(11,8,6,.8) 100%),
-              url("img/paris4k-d.webp") center 45% / cover no-repeat; }
+  background: linear-gradient(180deg, rgba(11,8,6,.5) 0%, rgba(11,8,6,0) 16%, rgba(11,8,6,0) 70%, rgba(11,8,6,.85) 100%),
+              linear-gradient(rgba(11,8,6,.5), rgba(11,8,6,.5)),
+              url("img/cafe4k-d.webp") center 45% / cover no-repeat; }
 html[dir="rtl"] .cake-hero, .cake-hero { text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.5); }
 @media (min-aspect-ratio: 9/10) {
   .cake-sticky::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .5s;
@@ -441,10 +442,10 @@ html[dir="rtl"] .cake-hero, .cake-hero { text-shadow: 0 2px 18px rgba(0,0,0,.65)
   html[dir="rtl"] .cake-sticky::after { background: linear-gradient(to left, rgba(11,8,6,.88) 0%, rgba(11,8,6,.72) 26%, rgba(11,8,6,0) 46%); }
   .cake-sticky:has(#cakeHero[inert])::after { opacity: 0; }
   /* frame the tower in the free space beside the cake: LTR it stands right of the cake; RTL the photo is mirrored so it stands left of it */
-  .cake-sticky::before { background-size: auto, auto 115%; background-position: 0 0, 30% 45%; }
+  .cake-sticky::before { background-size: auto, auto, auto 115%; background-position: 0 0, 0 0, 80% 40%; }
   html[dir="rtl"] .cake-sticky::before { transform: scaleX(-1); }
 }
-@media (max-aspect-ratio: 9/10) { .cake-sticky::before { background-image: linear-gradient(180deg, rgba(11,8,6,.78) 0%, rgba(11,8,6,.62) 38%, rgba(11,8,6,0) 56%, rgba(11,8,6,0) 74%, rgba(11,8,6,.8) 100%), url("img/paris4k-m.webp"); background-position: center 30%; } }
+@media (max-aspect-ratio: 9/10) { .cake-sticky::before { background-image: linear-gradient(180deg, rgba(11,8,6,.78) 0%, rgba(11,8,6,.62) 38%, rgba(11,8,6,0) 56%, rgba(11,8,6,0) 74%, rgba(11,8,6,.8) 100%), linear-gradient(rgba(11,8,6,.45), rgba(11,8,6,.45)), url("img/cafe4k-m.webp"); background-position: center 30%; } }
 #cakeCanvas { z-index: 1; }
 
 /* ===== sign-in, house labels as buttons, footer contact (admin, 2026-12-17) ===== */
