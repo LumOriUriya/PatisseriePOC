@@ -430,22 +430,10 @@ html[dir="rtl"] .coll-labels span { direction: rtl; }
 @media (max-width: 420px) { .hero-switch button { padding: 0 14px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .hero-switch { transition: none; } }
 
-/* a Paris street with a café on the corner and the Eiffel Tower at its end: real 5K photo (Rue Saint-Dominique, Gadjo_Niglo, CC BY 2.0), sepia, sharp, kept quiet by a dark scrim (never blurred); real shop signs softened */
+/* behind the cake: clean dark stage with one warm glow, so the cake is the only thing to look at (Paris lives in its own band below) */
 .cake-sticky::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11,8,6,.5) 0%, rgba(11,8,6,0) 16%, rgba(11,8,6,0) 70%, rgba(11,8,6,.85) 100%),
-              linear-gradient(rgba(11,8,6,.62), rgba(11,8,6,.62)),
-              url("img/cafe4k-d.webp?v=3") center 45% / cover no-repeat; }
-html[dir="rtl"] .cake-hero, .cake-hero { text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.5); }
-@media (min-aspect-ratio: 9/10) {
-  .cake-sticky::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .5s;
-    background: linear-gradient(to right, rgba(11,8,6,.88) 0%, rgba(11,8,6,.72) 26%, rgba(11,8,6,0) 46%); }
-  html[dir="rtl"] .cake-sticky::after { background: linear-gradient(to left, rgba(11,8,6,.88) 0%, rgba(11,8,6,.72) 26%, rgba(11,8,6,0) 46%); }
-  .cake-sticky:has(#cakeHero[inert])::after { opacity: 0; }
-  /* frame the tower in the free space beside the cake: LTR it stands right of the cake; RTL the photo is mirrored so it stands left of it */
-  .cake-sticky::before { background-size: auto, auto, auto 115%; background-position: 0 0, 0 0, 80% 40%; }
-  html[dir="rtl"] .cake-sticky::before { transform: scaleX(-1); }
-}
-@media (max-aspect-ratio: 9/10) { .cake-sticky::before { background-image: linear-gradient(180deg, rgba(11,8,6,.78) 0%, rgba(11,8,6,.62) 38%, rgba(11,8,6,0) 56%, rgba(11,8,6,0) 74%, rgba(11,8,6,.8) 100%), linear-gradient(rgba(11,8,6,.6), rgba(11,8,6,.6)), url("img/cafe4k-m.webp?v=3"); background-position: center 30%; } }
+  background: radial-gradient(38% 42% at 50% 56%, rgba(214,170,110,.16) 0%, rgba(214,170,110,.06) 45%, rgba(214,170,110,0) 72%); }
+@media (min-width: 1100px) { .cake-sticky::before { background: radial-gradient(30% 46% at 50% 56%, rgba(214,170,110,.16) 0%, rgba(214,170,110,.06) 45%, rgba(214,170,110,0) 72%); } }
 #cakeCanvas { z-index: 1; }
 
 /* ===== sign-in, house labels as buttons, footer contact (admin, 2026-12-17) ===== */
@@ -473,3 +461,12 @@ html[dir="rtl"] .hl .hl-n { direction: rtl; }
   .coll-split img.r { clip-path: inset(12.5% 0 12.5% 50%); }
   .coll-split { gap: 34px; margin-top: 30px; }
 }
+
+/* ===== Paris band: a full-width moment of its own, the photo sharp and undimmed; only a soft top gradient carries the line ===== */
+.paris { position: relative; margin: 0; height: min(64vh, 52vw, 760px); min-height: 460px; overflow: hidden; background: #0b0806; }
+.paris img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; }
+.paris::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11,8,6,.72) 0%, rgba(11,8,6,.28) 22%, rgba(11,8,6,0) 38%, rgba(11,8,6,0) 74%, rgba(11,8,6,.8) 100%); }
+.paris figcaption { position: absolute; z-index: 2; inset-inline: 0; top: clamp(56px, 13%, 120px); text-align: center; padding: 0 24px; }
+.paris figcaption p { font-family: var(--head); font-size: clamp(28px, 3vw, 48px); line-height: 1.12; color: #f6ecdf; margin: 0 auto; max-width: 26ch; text-wrap: balance; text-shadow: 0 2px 22px rgba(0,0,0,.5); }
+@media (max-width: 700px) { .paris { height: 78svh; } .paris img { object-position: 50% 50%; } }
