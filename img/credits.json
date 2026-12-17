@@ -1,10 +1,10 @@
 [
  {
   "img": "croissant",
-  "title": "Croissant",
-  "artist": "Petr Kratochvil",
+  "title": "Croissants au beurre",
+  "artist": "Herry Wibisono (herryway)",
   "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg"
  },
  {
   "img": "canele",
@@ -29,10 +29,10 @@
  },
  {
   "img": "macarons",
-  "title": "Macaron",
-  "artist": "Michelle Naherny",
+  "title": "Macarons in rows",
+  "artist": "Bhullargraphic",
   "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:VanillaMacaron.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_vibrant_and_colorful_macarons_displayed_in_rows,_highlighting_texture_and_detail.jpg"
  },
  {
   "img": "mille-feuille",
@@ -71,10 +71,10 @@
  },
  {
   "img": "financier",
-  "title": "Financier (cake)",
-  "artist": "Kikaineko",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Two_rectangular_financiers.jpg"
+  "title": "Financiers (background darkened)",
+  "artist": "Thesupermat",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Financiers_-_Patisserie_-_002.jpg"
  },
  {
   "img": "pastel-de-nata",
@@ -180,5 +180,12 @@
   "artist": "Djenghisz",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Franse_tarte_tatin.jpg"
+ },
+ {
+  "img": "paris",
+  "title": "Eiffel Tower from the Tour Montparnasse",
+  "artist": "Getfunky",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_from_the_Tour_Montparnasse,_1_May_2012_N1.jpg"
  }
 ]

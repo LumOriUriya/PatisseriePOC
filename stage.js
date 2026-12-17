@@ -8,6 +8,7 @@
   if (!stage) return;
   var cv = document.getElementById("cakeCanvas"), cx = cv.getContext("2d");
   var heroEl = document.getElementById("cakeHero"), titleEl = document.getElementById("cakeTitle");
+  var heroCta = heroEl.querySelector(".hero-cta");
   var finEl = document.getElementById("cakeFinal"), labels = [].slice.call(document.querySelectorAll("#cakeLabels li"));
   var motionOn = function () { return html.dataset.motion !== "off"; };
 
@@ -136,7 +137,7 @@
     });
 
     heroEl.style.opacity = still ? 1 : clamp(1 - seg(p, .03, .075), 0, 1);
-    heroEl.toggleAttribute("inert", !still && p > .075);
+    heroCta.toggleAttribute("inert", !still && p > .075);   // the h1 stays in the a11y tree (axe page-has-heading-one); only its links leave the tab order
     titleEl.style.opacity = still ? 0 : seg(p, .085, .14);
     finEl.classList.toggle("on", still || pFin > .4);
     if (!still) finEl.toggleAttribute("inert", pFin <= .4); else finEl.removeAttribute("inert");

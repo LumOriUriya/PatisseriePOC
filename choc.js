@@ -63,6 +63,9 @@
     var wasIn = scrollY < active().offsetTop + active().offsetHeight;
     mode = m;
     cake.hidden = m !== "cake"; build.hidden = m !== "choc";
+    // the page keeps one level-1 heading: the cake's h1, or the film's title while the cake section is hidden
+    var ct = document.getElementById("chocTitle");
+    if (ct) { if (m === "choc") { ct.setAttribute("role", "heading"); ct.setAttribute("aria-level", "1"); } else { ct.removeAttribute("role"); ct.removeAttribute("aria-level"); } }
     $$("button", sw).forEach(function (b) {
       b.setAttribute("aria-checked", String(b.dataset.mode === m));
       b.tabIndex = b.dataset.mode === m ? 0 : -1;

@@ -55,6 +55,7 @@
           <option value="ru" lang="ru">Русский</option>
           <option value="ar" lang="ar">العربية</option>
         </select>
+        <a class="signin" href="admin.html" data-t="signin">כניסה</a>
         <a class="btn btn-sm" href="#order" data-t="orderCta"></a>
       </div>
     </div>
@@ -147,19 +148,19 @@
         <figure class="coll-fig">
           <img src="img/collection.webp" width="1440" height="720" loading="lazy" decoding="async" data-ta="alt:collAlt" alt="" />
           <ul class="coll-labels">
-            <li style="--x:9.5%;--y:36%"><b lang="fr">Miel</b><span data-t="cl1"></span></li>
-            <li style="--x:25.8%;--y:28%"><b lang="fr">Citron</b><span data-t="cl2"></span></li>
-            <li style="--x:42.4%;--y:33%"><b lang="fr">Noisette</b><span data-t="cl3"></span></li>
-            <li style="--x:58.7%;--y:28%"><b lang="fr">Framboise</b><span data-t="cl4"></span></li>
-            <li style="--x:74.8%;--y:41%"><b lang="fr">Vanille</b><span data-t="cl5"></span></li>
-            <li style="--x:90.6%;--y:27%"><b lang="fr">Café</b><span data-t="cl6"></span></li>
+            <li style="--x:9.5%;--y:36%" data-house="miel"></li>
+            <li style="--x:25.8%;--y:28%" data-house="citron"></li>
+            <li style="--x:42.4%;--y:33%" data-house="noisette"></li>
+            <li style="--x:58.7%;--y:28%" data-house="framboise"></li>
+            <li style="--x:74.8%;--y:41%" data-house="vanille"></li>
+            <li style="--x:90.6%;--y:27%" data-house="cafe"></li>
           </ul>
         </figure>
         <div class="coll-split">
           <figure><img src="img/collection.webp" alt="" data-ta="alt:collAlt" loading="lazy" decoding="async" class="l" />
-            <ul class="coll-labels"><li style="--x:19%;--y:31%"><b lang="fr">Miel</b><span data-t="cl1"></span></li><li style="--x:51.6%;--y:21%"><b lang="fr">Citron</b><span data-t="cl2"></span></li><li style="--x:84.8%;--y:27%"><b lang="fr">Noisette</b><span data-t="cl3"></span></li></ul></figure>
+            <ul class="coll-labels"><li style="--x:19%;--y:31%" data-house="miel"></li><li style="--x:51.6%;--y:21%" data-house="citron"></li><li style="--x:84.8%;--y:27%" data-house="noisette"></li></ul></figure>
           <figure><img src="img/collection.webp" alt="" loading="lazy" decoding="async" class="r" />
-            <ul class="coll-labels"><li style="--x:17.4%;--y:21%"><b lang="fr">Framboise</b><span data-t="cl4"></span></li><li style="--x:49.6%;--y:38%"><b lang="fr">Vanille</b><span data-t="cl5"></span></li><li style="--x:81.2%;--y:19.5%"><b lang="fr">Café</b><span data-t="cl6"></span></li></ul></figure>
+            <ul class="coll-labels"><li style="--x:17.4%;--y:21%" data-house="framboise"></li><li style="--x:49.6%;--y:38%" data-house="vanille"></li><li style="--x:81.2%;--y:19.5%" data-house="cafe"></li></ul></figure>
         </div>
       </div>
     </section>
@@ -282,6 +283,13 @@
       <ul class="ftr-links">
         <li><a href="accessibility.html" class="keep-shop" data-t="a11y"></a></li>
         <li><a href="credits.html" class="keep-shop" data-t="credits"></a></li>
+        <li><a href="admin.html" data-t="footAdmin"></a></li>
+      </ul>
+      <ul class="ftr-links ftr-contact" id="contact" data-ta="aria-label:contactLabel">
+        <li hidden><a id="cPhone" dir="ltr"></a></li>
+        <li hidden><a id="cEmail" dir="ltr"></a></li>
+        <li hidden><a id="cInsta" target="_blank" rel="noopener">Instagram</a></li>
+        <li hidden><a id="cFb" target="_blank" rel="noopener">Facebook</a></li>
       </ul>
       <button type="button" class="motion" id="motionBtn" aria-pressed="false"><span class="motion-ico" aria-hidden="true"></span><span id="motionLbl"></span></button>
     </div>
@@ -304,6 +312,7 @@
   </dialog>
 
   <script src="brands.js"></script>
+  <script src="db.js"></script>
   <script src="i18n.js"></script>
   <script src="stage.js"></script>
   <script src="app.js"></script>

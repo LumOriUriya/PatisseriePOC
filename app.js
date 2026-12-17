@@ -31,12 +31,15 @@
     $("#lang").value = lang;
     $("#rights").textContent = t("rights");
     $$(".step-n").forEach(function (el, i) { el.textContent = (i + 1).toLocaleString(lang === "ar" ? "en-US" : lang); });
-    $("#sigPrice").textContent = price(B.signature.price);
+    var sig = HOUSE.filter(function (h) { return h.id === "miel"; })[0];
+    $("#sigPrice").textContent = price(sig && sig.price != null ? sig.price : B.signature.price);
     $("#motionLbl").textContent = motionOn() ? t("motionOff") : t("motionOn");
     $("#motionBtn").setAttribute("aria-pressed", motionOn() ? "false" : "true");
     $("#chatBtn").href = wa(t("msgHello").replace(/,[^,]*$/, ""));
-    renderGrid(); renderWorld(); renderVisit();
+    renderGrid(); renderWorld(); renderVisit(); renderHouse(); renderContact();
   }
+  // products added in the admin without a translation stay Hebrew (lang="he")
+  function heOnly(o) { return lang !== "he" && o && typeof o === "object" && !o[lang]; }
   function price(n) {
     return new Intl.NumberFormat(lang === "ar" ? "en-US" : lang === "he" ? "he-IL" : lang, { style: "currency", currency: "ILS", maximumFractionDigits: 0 }).format(n);
   }
@@ -99,8 +102,10 @@
       li.innerHTML = '<div class="card-img"><img src="' + p.img + '" alt="" loading="lazy" />' + (p.seasonal ? '<span class="badge"></span>' : "") + "</div>" +
         '<h3><button type="button" class="card-link"></button></h3><p></p><span class="price"></span>';
       $(".card-link", li).textContent = L(p.name);
+      if (heOnly(p.name)) $(".card-link", li).setAttribute("lang", "he");
       $("p", li).textContent = L(p.desc);
-      $(".price", li).textContent = price(p.price);
+      if (heOnly(p.desc)) $("p", li).setAttribute("lang", "he");
+      $(".price", li).textContent = p.price == null ? "" : price(p.price);
       if (p.seasonal) $(".badge", li).textContent = t("seasonal");
       $(".card-link", li).addEventListener("click", function () { openDlg(p, this); });
       g.appendChild(li);
@@ -123,15 +128,79 @@
   function openDlg(p, from) {
     opener = from;
     $("#dlgImg").src = p.img;
+    $("#dlgImg").classList.toggle("fit", !!p.fit);
     $("#dlgTitle").textContent = L(p.name);
+    $("#dlgTitle").lang = heOnly(p.name) ? "he" : "";
     $("#dlgDesc").textContent = L(p.desc);
-    $("#dlgPrice").textContent = price(p.price);
-    $("#dlgOrder").href = wa(t("msgHello") + "\n" + L(p.name) + " · " + price(p.price));
+    $("#dlgDesc").lang = heOnly(p.desc) ? "he" : "";
+    $("#dlgPrice").textContent = p.price == null ? "" : price(p.price);
+    $("#dlgOrder").href = wa(t("msgHello") + "\n" + L(p.name) + (p.price == null ? "" : " · " + price(p.price)));
     dlg.showModal();
   }
   $("#dlgX").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("close", function () { if (opener) opener.focus(); });
+
+  /* ---------- house collection: labels on the pedestal photo open the cake card ---------- */
+  function renderHouse() {
+    $$("[data-house]").forEach(function (li) {
+      var h = HOUSE.filter(function (x) { return x.id === li.dataset.house; })[0];
+      li.hidden = !h; li.innerHTML = "";
+      if (!h) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "hl";
+      b.innerHTML = '<b lang="fr"></b><span class="hl-n"></span><span class="hl-p"></span>';
+      $("b", b).textContent = h.fr || h.id;
+      $(".hl-n", b).textContent = L(h.name); if (heOnly(h.name)) $(".hl-n", b).setAttribute("lang", "he");
+      $(".hl-p", b).textContent = h.price == null ? "" : price(h.price);
+      b.addEventListener("click", function () { openDlg({ img: h.img, fit: !h.uploaded, name: h.name, desc: h.desc, price: h.price }, b); });
+      li.appendChild(b);
+    });
+  }
+
+  /* ---------- footer contact (from the site settings in the admin) ---------- */
+  function renderContact() {
+    var any = false;
+    function set(id, href, text) {
+      var a = $(id); a.parentNode.hidden = !href; if (!href) { a.removeAttribute("href"); return; }
+      a.href = href; if (text) a.textContent = text; any = true;
+    }
+    set("#cPhone", B.phone ? "tel:" + B.phone.replace(/[^\d+]/g, "") : "", B.phone);
+    set("#cEmail", B.email ? "mailto:" + B.email : "", B.email);
+    set("#cInsta", /^https:\/\//.test(B.instagram || "") ? B.instagram : "");
+    set("#cFb", /^https:\/\//.test(B.facebook || "") ? B.facebook : "");
+    $("#contact").hidden = !any;
+  }
+
+  /* ---------- LumOU DB (schema patisserie_poc): products + site settings edited in admin.html ----------
+     Read-only REST calls with the public key. Any failure (SQL not run yet, offline) keeps the built-in data in brands.js. */
+  var SKEYS = ["phone", "whatsapp", "email", "instagram", "facebook"], CACHE = "brand:patisserie_poc";
+  function mergeSettings(d) { if (d) SKEYS.forEach(function (k) { if (d[k]) B[k] = String(d[k]); }); }
+  try { mergeSettings(JSON.parse(localStorage.getItem(CACHE) || "null")); } catch (e) {}
+  function loadDB() {
+    var D = window.DB; if (!D || !window.fetch) return;
+    var hd = { apikey: D.key, Authorization: "Bearer " + D.key, "Accept-Profile": D.schema };
+    var get = function (q) { return fetch(D.url + "/rest/v1/" + q, { headers: hd }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); };
+    var local = {}; PRODUCTS.concat(HOUSE).forEach(function (p) { local[p.id] = p; });
+    get("products?select=*&active=eq.true&order=sort.asc,id.asc").then(function (rows) {
+      if (!rows || !rows.length) return;
+      var tr = function (r, k) { return { he: r[k] || "", en: r[k + "_en"] || "", ru: r[k + "_ru"] || "", ar: r[k + "_ar"] || "" }; };
+      var map = function (r) {
+        var lp = local[r.slug] || {}, up = (r.images || [])[0];
+        return { id: r.slug || "db" + r.id, cat: r.category, fr: r.label || lp.fr || "", img: up || lp.img || "", uploaded: !!up,
+          price: r.price == null ? null : +r.price, seasonal: !!r.seasonal, name: tr(r, "name"), desc: tr(r, "descr") };
+      };
+      var vit = rows.filter(function (r) { return r.category !== "house"; }).map(map).filter(function (p) { return p.img; });
+      var house = rows.filter(function (r) { return r.category === "house"; }).map(map);
+      if (vit.length) window.PRODUCTS = PRODUCTS = vit;
+      if (house.length) window.HOUSE = HOUSE = house;
+      apply();
+    }).catch(function () {});
+    get("settings?select=data&id=eq.1").then(function (rows) {
+      var d = rows && rows[0] && rows[0].data; if (!d) return;
+      try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {}
+      mergeSettings(d); apply();
+    }).catch(function () {});
+  }
 
   /* ---------- world rail ---------- */
   function renderWorld() {
@@ -205,6 +274,7 @@
   });
 
   apply();
+  loadDB();
   syncVideos();
   hdrState();
 })();
