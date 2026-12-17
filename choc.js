@@ -7,10 +7,10 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var motionOn = function () { return html.dataset.motion !== "off"; };
   var TXT = {
-    he: { group: "בחירת הסרט בפתיחה", cake: "עוגת שכבות", choc: "סרט שוקולד", finT: "אנטרמה ״מיאל״ · שוקולד וקרמל", finD: "10–12 מנות · להזמנה 48 שעות מראש", finBtn: "להזמין את העוגה הזו" },
-    en: { group: "Choose the opening film", cake: "Layered cake", choc: "Chocolate film", finT: "The 'Miel' entremet · chocolate & caramel", finD: "Serves 10–12 · order 48 hours ahead", finBtn: "Order this cake" },
-    ru: { group: "Выбор вступительного фильма", cake: "Слоёный торт", choc: "Шоколад", finT: "Антреме «Miel» · шоколад и карамель", finD: "10–12 порций · заказ за 48 часов", finBtn: "Заказать этот торт" },
-    ar: { group: "اختيار فيلم الافتتاح", cake: "كعكة الطبقات", choc: "فيلم الشوكولاتة", finT: "كعكة «ميال» · شوكولاتة وكراميل", finD: "10–12 حصة · اطلبوا قبل 48 ساعة", finBtn: "اطلبوا هذه الكعكة" }
+    he: { group: "בחירת הסרט בפתיחה", cake: "עוגת שכבות", choc: "סרט שוקולד", finT: "עוגת שכבות שוקולד באבקת קקאו", finD: "10–12 מנות · להזמנה 48 שעות מראש", finBtn: "להזמין את העוגה הזו" },
+    en: { group: "Choose the opening film", cake: "Layered cake", choc: "Chocolate film", finT: "Layered chocolate cake, dusted with cocoa", finD: "Serves 10–12 · order 48 hours ahead", finBtn: "Order this cake" },
+    ru: { group: "Выбор вступительного фильма", cake: "Слоёный торт", choc: "Шоколад", finT: "Слоёный шоколадный торт в какао", finD: "10–12 порций · заказ за 48 часов", finBtn: "Заказать этот торт" },
+    ar: { group: "اختيار فيلم الافتتاح", cake: "كعكة الطبقات", choc: "فيلم الشوكولاتة", finT: "كعكة شوكولاتة بطبقات مع رشّة كاكاو", finD: "10–12 حصة · اطلبوا قبل 48 ساعة", finBtn: "اطلبوا هذه الكعكة" }
   };
   function tx(k) { var d = TXT[html.lang] || TXT.en; return d[k]; }
   function texts() {
@@ -58,6 +58,7 @@
   function place() {
     var a = active(), end = a.offsetTop + (a.offsetHeight - innerHeight) * 0.85;
     sw.classList.toggle("away", scrollY > end);
+    html.classList.toggle("sw-on", scrollY <= end);   // phones lift the chat button above the switch while it shows
   }
   function setMode(m, fromUser) {
     var wasIn = scrollY < active().offsetTop + active().offsetHeight;

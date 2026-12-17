@@ -45,6 +45,22 @@
     lastIdx = -1;
   }
 
+  // hard cuts between chapters: the source crossfades (chocolate into a magenta strawberry, strawberry into cocoa) read as slime,
+  // so each crossfade frame shows the last clean frame before it or the first clean frame after it (1-based frame numbers)
+  // [first, last, cut point]: the cut lands where the chapter caption changes (choc.js chapterOf), so picture and words switch together
+  var CUTS = [[35, 39, 36], [65, 69, 68], [97, 102, 99], [128, 133, 130], [161, 165, 162]];
+  function frameFor(i) {
+    var n = i + 1;
+    for (var k = 0; k < CUTS.length; k++) {
+      var c = CUTS[k];
+      if (n >= c[0] && n <= c[1]) { n = n < c[2] ? c[0] - 1 : c[1] + 1; break; }
+    }
+    // phones: the portrait cut of chapter 02 (frames 40-64) is a brown smear with a pale blob, so chapters 01-02 share the
+    // falling-chocolate shot (frames 1-34) played at half speed instead
+    if (set === "m" && n <= 64) n = 1 + Math.round((n - 1) * 33 / 63);
+    return n - 1;
+  }
+
   function nearest(i) {
     if (frames[i]) return frames[i];
     for (var d = 1; d < COUNT; d++) {
@@ -58,7 +74,7 @@
     if (!started) start();
     if (!W) resize();
     lastP = p;
-    var idx = Math.min(COUNT - 1, Math.max(0, Math.round(p * (COUNT - 1))));
+    var idx = frameFor(Math.min(COUNT - 1, Math.max(0, Math.round(p * (COUNT - 1)))));
     var im = nearest(idx);
     if (!im) return;
     if (idx === lastIdx && !force) return;
