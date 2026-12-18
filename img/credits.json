@@ -77,27 +77,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Financiers_-_Patisserie_-_002.jpg"
  },
  {
-  "img": "pastel-de-nata",
-  "title": "Pastel de nata",
-  "artist": "Mon Œil",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Pasteis_de_Belem.jpg"
- },
- {
-  "img": "cannoli",
-  "title": "Cannoli",
-  "artist": "Ensahequ",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Cannoli_siciliani_al_Caff%C3%A8_Impero,_ad_Alcamo.jpg"
- },
- {
-  "img": "tiramisu",
-  "title": "Tiramisu",
-  "artist": "Raffaele Diomede from Pordenone, ITALIA",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg"
- },
- {
   "img": "basque-cheesecake",
   "title": "Basque cheesecake",
   "artist": "Stolbovsky",
@@ -112,20 +91,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:Cinnamon_roll_in_Stockholm.jpg"
  },
  {
-  "img": "baklava",
-  "title": "Baklava",
-  "artist": "Sakaman",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Baklava(1).png"
- },
- {
-  "img": "knafeh",
-  "title": "Knafeh",
-  "artist": "elif ayse",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe.jpg"
- },
- {
   "img": "sufganiyot",
   "title": "Sufganiyah",
   "artist": "Noam Furer",
@@ -133,46 +98,11 @@
   "source": "https://commons.wikimedia.org/wiki/File:Classic_Hanukkah_sufganiyot.JPG"
  },
  {
-  "img": "rugelach",
-  "title": "Rugelach",
-  "artist": "Yair rand",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:ChocolateRugelach.JPG"
- },
- {
   "img": "babka",
   "title": "Babka",
   "artist": "Joy",
   "license": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Babka_-_31706252800.jpg"
- },
- {
-  "img": "dorayaki",
-  "title": "Dorayaki",
-  "artist": "Ocdp",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Dorayaki_001_(3).jpg"
- },
- {
-  "img": "lamington",
-  "title": "Lamington",
-  "artist": "Zeitgeistlondon",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mocha_Flake_amingtons.jpg"
- },
- {
-  "img": "brigadeiro",
-  "title": "Brigadeiro",
-  "artist": "User Mayra (Maych) on Flickr",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Brigadeiro.jpg"
- },
- {
-  "img": "strudel",
-  "title": "Apple strudel",
-  "artist": "che",
-  "license": "CC BY-SA 2.5",
-  "source": "https://commons.wikimedia.org/wiki/File:Strudel.jpg"
  },
  {
   "img": "tarte-tatin",

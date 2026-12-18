@@ -25,7 +25,7 @@
     })();
   </script>
   <link rel="stylesheet" href="fonts/index.css" />
-  <link rel="stylesheet" href="styles.css?v=dr3" />
+  <link rel="stylesheet" href="styles.css?v=up1" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
@@ -125,6 +125,37 @@
       </div>
     </section>
 
+    <!-- PACK IT: after the cake hold the cake settles and a gold line-art box closes around it (2D, CSS only, scrubbed by the scroll) -->
+    <section class="pack" id="pack" aria-labelledby="packTitle">
+      <div class="pack-sticky">
+        <div class="pack-copy">
+          <p class="kicker" data-t="packKicker"></p>
+          <h2 id="packTitle" data-t="packTitle"></h2>
+          <p class="pack-sub" data-t="packSub"></p>
+          <a class="btn btn-gold" href="#order" data-t="packBtn"></a>
+        </div>
+        <div class="pack-stage" aria-hidden="true">
+          <div class="pack-cake"><img src="img/cake/assembled.jpg?v=2" alt="" width="960" height="960" loading="lazy" decoding="async" /></div>
+          <svg class="pack-box" viewBox="0 0 100 100" focusable="false">
+            <g class="pk-base">
+              <rect class="pk-fill" x="9" y="44" width="82" height="52" />
+              <path class="pk-line" pathLength="1" d="M9 44 H91 V96 H9 Z" />
+              <path class="pk-line pk-rib" pathLength="1" d="M50 44 V96" />
+            </g>
+            <g class="pk-lid">
+              <rect class="pk-fill" x="6" y="14" width="88" height="34" />
+              <path class="pk-line" pathLength="1" d="M6 14 H94 V48 H6 Z" />
+              <path class="pk-line pk-hair" pathLength="1" d="M6 20 H94" />
+              <path class="pk-line pk-rib" pathLength="1" d="M50 14 V26.5" /><path class="pk-line pk-rib" pathLength="1" d="M50 43.5 V48" />
+              <path class="pk-line pk-bow" pathLength="1" d="M50 14 C43 6 36 8 39 13 C41 16 47 15 50 14 C53 15 59 16 61 13 C64 8 57 6 50 14 Z M50 14 L45 21 M50 14 L55 21" />
+              <text class="pk-word" x="50" y="34" text-anchor="middle">MIEL</text>
+              <text class="pk-word2" x="50" y="41" text-anchor="middle">PÂTISSERIE</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
     <div class="hero-switch" id="heroSwitch" role="radiogroup">
       <button type="button" role="radio" data-mode="cake"></button>
       <button type="button" role="radio" data-mode="choc"></button>
@@ -199,18 +230,14 @@
       </div>
     </section>
 
-    <!-- WORLD TOUR -->
+    <!-- WORLD TOUR: three 4K photos as an editorial row (the carousel of 800px snapshots was retired 2026-12-18) -->
     <section class="world" id="world" aria-labelledby="worldTitle">
       <div class="sec-head">
         <p class="kicker" data-t="worldKicker"></p>
         <h2 id="worldTitle" data-t="worldTitle"></h2>
         <p data-t="worldSub"></p>
-        <div class="rail-ctl">
-          <button type="button" class="arw" id="wPrev" data-ta="aria-label:prev" aria-label="הקודם"><span aria-hidden="true">→</span></button>
-          <button type="button" class="arw" id="wNext" data-ta="aria-label:next" aria-label="הבא"><span aria-hidden="true">←</span></button>
-        </div>
       </div>
-      <div class="rail-wrap" tabindex="0" role="region" data-ta="aria-label:worldRail"><ul class="rail" id="rail"></ul></div>
+      <ul class="trio" id="trio"></ul>
     </section>
 
     <!-- ORDER -->
@@ -310,12 +337,13 @@
     </div>
   </dialog>
 
-  <script src="brands.js?v=dr2"></script>
-  <script src="db.js?v=dr2"></script>
-  <script src="i18n.js?v=dr2"></script>
-  <script src="stage.js?v=dr2"></script>
-  <script src="app.js?v=dr2"></script>
-  <script src="film.js?v=dr2"></script>
-  <script src="choc.js?v=dr2"></script>
+  <script src="brands.js?v=up1"></script>
+  <script src="db.js?v=up1"></script>
+  <script src="i18n.js?v=up1"></script>
+  <script src="stage.js?v=up1"></script>
+  <script src="app.js?v=up1"></script>
+  <script src="film.js?v=up1"></script>
+  <script src="choc.js?v=up1"></script>
+  <script src="pack.js?v=up1"></script>
 </body>
 </html>

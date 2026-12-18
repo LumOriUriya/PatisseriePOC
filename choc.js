@@ -64,6 +64,9 @@
     var wasIn = scrollY < active().offsetTop + active().offsetHeight;
     mode = m;
     cake.hidden = m !== "cake"; build.hidden = m !== "choc";
+    var pack = document.getElementById("pack"); if (pack) pack.hidden = m !== "cake";   // the "pack it" finale belongs to the cake
+    html.classList.toggle("choc", m === "choc");                                        // section colour: the chrome shifts to cocoa
+    window.dispatchEvent(new Event("packrefresh"));
     $$("button", sw).forEach(function (b) {
       b.setAttribute("aria-checked", String(b.dataset.mode === m));
       b.tabIndex = b.dataset.mode === m ? 0 : -1;
