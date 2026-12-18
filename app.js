@@ -229,26 +229,31 @@
     }).catch(function () {});
   }
 
-  /* ---------- world rail ---------- */
+  /* ---------- world tour: three 4K photos in an editorial row (no carousel) ---------- */
   function renderWorld() {
-    var r = $("#rail"); r.innerHTML = "";
-    var shown = WORLD.filter(function (w) { return !w.hidden; }), lands = {};
+    var r = $("#trio"); r.innerHTML = "";
+    var shown = WORLD.filter(function (w) { return !w.hidden; }).slice(0, 3), lands = {};
     shown.forEach(function (w) { lands[String(w.c.en || "").split(",").pop().trim()] = 1; });
     $$('[data-t="worldSub"]').forEach(function (el) { el.textContent = t("worldSub", { n: shown.length, c: Object.keys(lands).length }); });
     shown.forEach(function (w) {
-      var li = document.createElement("li");
-      li.innerHTML = '<figure><div class="w-img"><img src="' + w.img + '" alt="" loading="lazy" /></div><figcaption><span class="w-c"></span><h3></h3><p></p></figcaption></figure>';
+      var li = document.createElement("li"), small = w.img.replace("-4k.webp", "-1920.webp");
+      li.innerHTML = '<figure><div class="w-img"><img src="' + w.img + '" srcset="' + small + ' 1920w, ' + w.img + ' 3840w" sizes="(max-width: 700px) 100vw, 34vw" width="3840" height="2160" alt="" loading="lazy" decoding="async" /></div><figcaption><span class="w-c"></span><h3></h3><p></p></figcaption></figure>';
       $(".w-c", li).textContent = L(w.c); $("h3", li).textContent = L(w.n); $("p", li).textContent = L(w.l);
       r.appendChild(li);
     });
   }
-  function railBy(dir) {
-    var r = $(".rail-wrap"), step = $("#rail li").offsetWidth + 22;
-    var sign = html.dir === "rtl" ? -1 : 1;
-    r.scrollBy({ left: dir * step * sign, behavior: motionOn() ? "smooth" : "auto" });
-  }
-  $("#wPrev").addEventListener("click", function () { railBy(-1); });
-  $("#wNext").addEventListener("click", function () { railBy(1); });
+
+  /* ---------- section colour per stage: the chrome warms to honey while the vitrine is on screen ---------- */
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    html.dataset.tone = es[0].isIntersecting ? "honey" : "";
+  }, { rootMargin: "-35% 0px -35% 0px" }).observe($("#vitrine"));
+
+  /* ---------- fresh build: reload once when version.json is newer than this page ---------- */
+  var BUILD = 20261218.1;
+  if (window.fetch) fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
+    var k = "reloaded:" + (v && v.build);
+    if (v && +v.build > BUILD && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); location.reload(); }
+  }).catch(function () {});
 
   /* ---------- order form → WhatsApp ---------- */
   // pick-up date: a list of the next 30 days from 48 hours ahead, written in the page language (a native date field shows the browser's yyyy-mm-dd)

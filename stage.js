@@ -55,18 +55,22 @@
     var heroOn = !motionOn() ? 1 : clamp(1 - seg(cur, .03, .1), 0, 1);
     var topTitle = titleBox.bottom - sBox.top + 18;
     var top = wide ? lerp(hdr + 24, topTitle, 1 - heroOn) : lerp(heroBox.bottom - sBox.top + 16, topTitle, 1 - heroOn);
-    var bottomReserve = lerp(wide ? 36 : 64, wide ? 190 : 210, pFin);
+    // hold 3: on wide screens with motion the title, price and CTA sit beside the cake (the cake moves to the other side);
+    // everywhere else they sit under it, and the cake is fitted above the card's measured top, so nothing ever covers the cake
+    var side = wide && motionOn();
+    var finTop = finEl.offsetTop || (H - 200);
+    var bottomReserve = side ? 36 : lerp(wide ? 36 : 64, Math.max(wide ? 36 : 64, H - finTop + 14), pFin);
     var availH = Math.max(160, H - top - bottomReserve);
     var labelCol = wide ? Math.min(340, W * .26) : Math.max(118, W * .33), GAP = 30;
     var cakeW = wide ? W * .42 : lerp(W * .84, W - labelCol - GAP - 16, e);
     var box = { x0: lerp(ASB.x0, EXP.x0, e), x1: lerp(ASB.x1, EXP.x1, e), y0: lerp(ASB.y0, EXP.y0, e), y1: lerp(ASB.y1, EXP.y1, e) };
     var bw = box.x1 - box.x0, bh = box.y1 - box.y0;
-    var s = Math.min(availH / bh, cakeW / bw) * (wide && motionOn() ? lerp(1, .84, heroOn) : 1);
+    var s = Math.min(availH / bh, cakeW / bw) * (wide && motionOn() ? lerp(1, .84, heroOn) : 1) * (side ? lerp(1, .9, pFin) : 1);
     var cxT;
-    if (wide) cxT = W / 2 + (rtl ? 1 : -1) * W * .06 * e + (rtl ? -1 : 1) * W * (motionOn() ? .1 : .02) * heroOn;
+    if (wide) cxT = W / 2 + (rtl ? 1 : -1) * W * .06 * e + (rtl ? -1 : 1) * W * (motionOn() ? .1 : .02) * heroOn + (side ? (rtl ? -1 : 1) * W * .13 * pFin : 0);
     else { var half = (W - labelCol - GAP - 16) / 2; cxT = rtl ? lerp(W / 2, W - 8 - half, e) : lerp(W / 2, 8 + half, e); }
     var cyT = top + availH / 2;
-    return { s: s, ox: cxT - (box.x0 + bw / 2) * s, oy: cyT - (box.y0 + bh / 2) * s, wide: wide, rtl: rtl, labelCol: labelCol };
+    return { s: s, ox: cxT - (box.x0 + bw / 2) * s, oy: cyT - (box.y0 + bh / 2) * s, wide: wide, rtl: rtl, labelCol: labelCol, side: side };
   }
 
   var cur = 0;
@@ -76,6 +80,7 @@
     if (still) p = .66;
     var e = ease(seg(p, .2, .5)) * (1 - ease(seg(p, .78, .92)));   // 0 assembled → 1 exploded → 0
     var pFin = still ? 1 : seg(p, .9, .97);
+    finEl.classList.toggle("side", W >= 1100 && H >= 600 && motionOn());
     var L = layout(e, pFin);
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cx.clearRect(0, 0, W, H);
@@ -148,7 +153,7 @@
 
     heroEl.style.opacity = still ? 1 : clamp(1 - seg(p, .03, .075), 0, 1);
     heroCta.toggleAttribute("inert", !still && p > .075);   // the h1 stays in the a11y tree (axe page-has-heading-one); only its links leave the tab order
-    titleEl.style.opacity = still ? 0 : seg(p, .085, .14);
+    titleEl.style.opacity = still ? 0 : seg(p, .085, .14) * (L.side ? 1 - pFin : 1);
     finEl.classList.toggle("on", still || pFin > .4);
     if (!still) finEl.toggleAttribute("inert", pFin <= .4); else finEl.removeAttribute("inert");
   }
