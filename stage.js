@@ -78,14 +78,17 @@
     var side = wide && motionOn();
     var finTop = finEl.offsetTop || (H - 200);
     var bottomReserve = side ? 36 : lerp(wide ? 36 : 64, Math.max(wide ? 36 : 64, H - finTop + 14), pFin);
+    if (wide && motionOn()) bottomReserve += 64 * heroOn;       // the large opening cake stays clear of the cake/chocolate switch
     var availH = Math.max(160, H - top - bottomReserve);
     var labelCol = wide ? Math.min(340, W * .26) : Math.max(118, W * .33), GAP = 30;
-    var cakeW = wide ? W * .42 : lerp(W * .84, W - labelCol - GAP - 16, e);
+    // opening hold on wide screens (2026-12-20): the cake (playing its real footage) is shown large, not shrunk, so the
+    // hero reads as video at first sight; it settles to the build size as the visitor scrolls
+    var cakeW = wide ? W * lerp(.42, .5, motionOn() ? heroOn : 0) : lerp(W * .84, W - labelCol - GAP - 16, e);
     var box = { x0: lerp(ASB.x0, EXP.x0, e), x1: lerp(ASB.x1, EXP.x1, e), y0: lerp(ASB.y0, EXP.y0, e), y1: lerp(ASB.y1, EXP.y1, e) };
     var bw = box.x1 - box.x0, bh = box.y1 - box.y0;
-    var s = Math.min(availH / bh, cakeW / bw) * (wide && motionOn() ? lerp(1, .84, heroOn) : 1) * (side ? lerp(1, .9, pFin) : 1);
+    var s = Math.min(availH / bh, cakeW / bw) * 1 * (side ? lerp(1, .9, pFin) : 1);
     var cxT;
-    if (wide) cxT = W / 2 + (rtl ? 1 : -1) * W * .06 * e + (rtl ? -1 : 1) * W * (motionOn() ? .1 : .02) * heroOn + (side ? (rtl ? -1 : 1) * W * .13 * pFin : 0);
+    if (wide) cxT = W / 2 + (rtl ? 1 : -1) * W * .06 * e + (rtl ? -1 : 1) * W * (motionOn() ? .145 : .02) * heroOn + (side ? (rtl ? -1 : 1) * W * .13 * pFin : 0);
     else { var half = (W - labelCol - GAP - 16) / 2; cxT = rtl ? lerp(W / 2, W - 8 - half, e) : lerp(W / 2, 8 + half, e); }
     var cyT = top + availH / 2;
     return { s: s, ox: cxT - (box.x0 + bw / 2) * s, oy: cyT - (box.y0 + bh / 2) * s, wide: wide, rtl: rtl, labelCol: labelCol, side: side };
