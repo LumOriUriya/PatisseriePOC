@@ -81,7 +81,10 @@
     var e = ease(seg(p, .2, .5)) * (1 - ease(seg(p, .78, .92)));   // 0 assembled → 1 exploded → 0
     var pFin = still ? 1 : seg(p, .9, .97);
     finEl.classList.toggle("side", W >= 1100 && H >= 600 && motionOn());
-    var L = layout(e, pFin);
+    // the exploded view breathes: the layers close up 3.5% and open again (never wider than the photo) on a 5 s cycle (labels follow their layers)
+    var now0 = (performance.now() - T0) / 1000;
+    if (!still && e > .6) e = e - .035 * e * (.5 - .5 * Math.cos(now0 * 2 * Math.PI / 5)));
+    var L = layout(Math.min(1, e), pFin);
     // living hold: the cake never freezes. While assembled (opening and order holds) it floats 2.5 px on a slow breath;
     // at every hold a light sweep crosses the honey glaze every 5.5 s. Time-based, so it runs while the visitor idles.
     var now = (performance.now() - T0) / 1000, idle = still ? 0 : 1;
@@ -105,7 +108,7 @@
 
     // layers, bottom first; each sits ASM[k]·(1-e) lower than in the photo
     var shine = seg(p, .1, .22), lift = 0;
-    if (!(shine > 0 && shine < 1) && idle) { var ph = (now % 5.5) / 2.4; shine = ph < 1 ? ph : 0; }
+    if (!(shine > 0 && shine < 1) && idle) { var ph = (now % 4) / 2.6; shine = ph < 1 ? ph : 0; }
     for (var k = LAY.length - 1; k >= 0; k--) {
       var l = LAY[k], dy = ASM[k] * (1 - e);
       var x = L.ox + l[0] * L.s, y = L.oy + (l[1] + dy) * L.s, w = l[2] * L.s, h = l[3] * L.s;

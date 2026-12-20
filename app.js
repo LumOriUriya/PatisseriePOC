@@ -249,7 +249,7 @@
   }, { rootMargin: "-35% 0px -35% 0px" }).observe($("#vitrine"));
 
   /* ---------- fresh build: reload once when version.json is newer than this page ---------- */
-  var BUILD = 20261220.1;
+  var BUILD = 20261220.2;
   if (window.fetch) fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (v) {
     var k = "reloaded:" + (v && v.build);
     if (v && +v.build > BUILD && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); location.reload(); }

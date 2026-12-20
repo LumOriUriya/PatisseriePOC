@@ -664,3 +664,8 @@ html[data-motion="off"] .film-final { position: relative; bottom: auto; margin-t
 html[data-motion="on"] .cake-sticky::before { animation: parisBreathe 12s cubic-bezier(.45, 0, .55, 1) infinite; transform-origin: 30% 45%; will-change: transform; }
 html[dir="rtl"][data-motion="on"] .cake-sticky::before { transform-origin: 63% 45%; }
 @keyframes parisBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+/* the boxed cake keeps living too: the closed box floats on a slow breath and its gold lines glow and fade */
+html[data-motion="on"] .pack.closed .pack-stage { animation: packFloat 5.5s cubic-bezier(.45, 0, .55, 1) infinite; }
+html[data-motion="on"] .pack.closed .pack-box { animation: packGlow 4s ease-in-out infinite; }
+@keyframes packFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-.6deg); } }
+@keyframes packGlow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(214,178,110,0)); } 50% { filter: drop-shadow(0 0 10px rgba(214,178,110,.55)); } }
