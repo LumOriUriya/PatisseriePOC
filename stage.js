@@ -19,6 +19,23 @@
   var EXP = { x0: 210, x1: 816, y0: 105, y1: 1290 }, ASB = { x0: 214, x1: 822, y0: 636, y1: 1290 };
   var imgs = [], apricot = new Image(), ready = 0, started = false, T0 = performance.now();
   var shineC = document.createElement("canvas"), shineX = shineC.getContext("2d");
+  // living hold (2026-12-20): while the cake stands assembled it plays real footage of itself (AI video image-to-video from
+  // this exact assembled still: a light sweep over the honey glaze, honey running down, gold leaf sparkling), eased back
+  // to frame 0 = the still. Drawn only inside the cake's own silhouette (img/cake/clip-mask.png), so the street behind
+  // never changes. Box in stage coords: x 88, y 533, 860 square. Motion off never downloads it.
+  var CLIP = { x: 88, y: 533, s: 860 }, CV = "1", clipA = 0, clipSet = "", clipGo = false, clipWd = 0, clipT = 0;
+  var clipV = document.createElement("video"), clipMask = new Image(), clipC = document.createElement("canvas"), clipX = clipC.getContext("2d");
+  clipV.muted = true; clipV.defaultMuted = true; clipV.loop = true; clipV.playsInline = true; clipV.preload = "none";
+  clipV.setAttribute("muted", ""); clipV.setAttribute("playsinline", ""); clipV.setAttribute("aria-hidden", "true"); clipV.tabIndex = -1;
+  clipV.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+  clipV.addEventListener("playing", function () { clipGo = true; });
+  document.body.appendChild(clipV);
+  function clipSrc() {
+    if (!motionOn()) return;
+    var st = window.innerWidth <= 900 ? "m" : "d"; if (st === clipSet) return;
+    clipSet = st; clipGo = false; clipV.src = "video/cake-" + st + ".mp4?v=" + CV; clipV.preload = "auto";
+    if (!clipMask.src) clipMask.src = "img/cake/clip-mask.png?v=" + CV;
+  }
 
   function start() {
     if (started) return; started = true;
@@ -28,6 +45,7 @@
       im.src = "img/cake/l" + k + ".webp"; imgs[k] = im;
     });
     apricot.src = "img/cake/apricot.webp";
+    clipSrc();
   }
 
   var W = 0, H = 0, DPR = 1;
@@ -88,7 +106,18 @@
     // living hold: the cake never freezes. While assembled (opening and order holds) it floats 2.5 px on a slow breath;
     // at every hold a light sweep crosses the honey glaze every 5.5 s. Time-based, so it runs while the visitor idles.
     var now = (performance.now() - T0) / 1000, idle = still ? 0 : 1;
-    L.oy += idle * (1 - e) * 2.5 * Math.sin(now * 2 * Math.PI / 6.4);
+    // the clip takes the assembled holds (opening and order), outside the scroll-driven shine
+    var wantClip = !still && !stage.hidden && e < .01 && (p < .1 || p > .9) && !document.hidden;
+    if (wantClip) {
+      clipSrc();
+      if (clipV.paused && now - clipWd > .7) { clipWd = now; if (clipA === 0) { try { clipV.currentTime = 0; } catch (er) {} } var pr = clipV.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (!clipGo && !clipV.paused && clipV.readyState >= 3 && clipV.currentTime > 0) clipGo = true;
+    }
+    var clipOn = wantClip && clipGo && clipV.readyState >= 2 && clipMask.complete && clipMask.naturalWidth > 0;
+    var dtc = clipT ? Math.min(.1, now - clipT) : 0; clipT = now;
+    clipA = clamp(clipA + (clipOn ? 1 : -1) * dtc / .45, 0, 1);
+    if (!wantClip && clipA === 0 && !clipV.paused) { clipV.pause(); clipGo = false; }
+    L.oy += idle * (1 - e) * (1 - clipA) * 2.5 * Math.sin(now * 2 * Math.PI / 6.4);   // no code breath under the footage
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cx.clearRect(0, 0, W, H);
     if (ready < LAY.length) return;
@@ -108,13 +137,22 @@
 
     // layers, bottom first; each sits ASM[k]·(1-e) lower than in the photo
     var shine = seg(p, .1, .22), lift = 0;
-    if (!(shine > 0 && shine < 1) && idle) { var ph = (now % 4) / 2.6; shine = ph < 1 ? ph : 0; }
+    if (!(shine > 0 && shine < 1) && idle && clipA === 0) { var ph = (now % 4) / 2.6; shine = ph < 1 ? ph : 0; }
     for (var k = LAY.length - 1; k >= 0; k--) {
       var l = LAY[k], dy = ASM[k] * (1 - e);
       var x = L.ox + l[0] * L.s, y = L.oy + (l[1] + dy) * L.s, w = l[2] * L.s, h = l[3] * L.s;
       if (k === 0 && shine > 0 && shine < 1 && !still) {
         drawShine(imgs[0], shine); cx.drawImage(shineC, x, y, w, h);
       } else cx.drawImage(imgs[k], x, y, w, h);
+    }
+
+    if (clipA > 0) {                                 // the footage, cut to the cake's silhouette, over the drawn layers
+      var cs = CLIP.s * L.s, cw = Math.min(1080, Math.round(cs * DPR));
+      if (clipC.width !== cw) { clipC.width = clipC.height = cw; }
+      clipX.globalCompositeOperation = "source-over"; clipX.clearRect(0, 0, cw, cw);
+      clipX.drawImage(clipV, 0, 0, cw, cw);
+      clipX.globalCompositeOperation = "destination-in"; clipX.drawImage(clipMask, 0, 0, cw, cw);
+      cx.globalAlpha = clipA; cx.drawImage(clipC, L.ox + CLIP.x * L.s, L.oy + CLIP.y * L.s, cs, cs); cx.globalAlpha = 1;
     }
 
     // apricot burst
@@ -209,6 +247,6 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { resize(); paint(cur); });
-  window.STAGE = { refresh: function () { resize(); cur = target = progress(); paint(cur); if (!raf) raf = requestAnimationFrame(loop); } };
+  window.STAGE = { clip: function () { return { a: +clipA.toFixed(2), t: +clipV.currentTime.toFixed(2), playing: !clipV.paused && clipGo }; }, refresh: function () { resize(); cur = target = progress(); paint(cur); if (!raf) raf = requestAnimationFrame(loop); } };
   start(); resize(); target = cur = progress(); paint(cur);
 })();
