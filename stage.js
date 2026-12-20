@@ -17,7 +17,7 @@
   var ASM = [528, 422, 328, 228, 119, 0];               // how far each layer moves down to sit on the next
   var ANCHOR = [311, 508, 683, 843, 1023];              // label height on each food layer (exploded)
   var EXP = { x0: 210, x1: 816, y0: 105, y1: 1290 }, ASB = { x0: 214, x1: 822, y0: 636, y1: 1290 };
-  var imgs = [], apricot = new Image(), ready = 0, started = false;
+  var imgs = [], apricot = new Image(), ready = 0, started = false, T0 = performance.now();
   var shineC = document.createElement("canvas"), shineX = shineC.getContext("2d");
 
   function start() {
@@ -82,6 +82,10 @@
     var pFin = still ? 1 : seg(p, .9, .97);
     finEl.classList.toggle("side", W >= 1100 && H >= 600 && motionOn());
     var L = layout(e, pFin);
+    // living hold: the cake never freezes. While assembled (opening and order holds) it floats 2.5 px on a slow breath;
+    // at every hold a light sweep crosses the honey glaze every 5.5 s. Time-based, so it runs while the visitor idles.
+    var now = (performance.now() - T0) / 1000, idle = still ? 0 : 1;
+    L.oy += idle * (1 - e) * 2.5 * Math.sin(now * 2 * Math.PI / 6.4);
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     cx.clearRect(0, 0, W, H);
     if (ready < LAY.length) return;
@@ -101,6 +105,7 @@
 
     // layers, bottom first; each sits ASM[k]·(1-e) lower than in the photo
     var shine = seg(p, .1, .22), lift = 0;
+    if (!(shine > 0 && shine < 1) && idle) { var ph = (now % 5.5) / 2.4; shine = ph < 1 ? ph : 0; }
     for (var k = LAY.length - 1; k >= 0; k--) {
       var l = LAY[k], dy = ASM[k] * (1 - e);
       var x = L.ox + l[0] * L.s, y = L.oy + (l[1] + dy) * L.s, w = l[2] * L.s, h = l[3] * L.s;
@@ -174,13 +179,24 @@
     return span > 0 ? clamp(-r.top / span, 0, 1) : 0;
   }
   var target = 0, raf = 0;
-  function loop() {
+  // one rAF clock while the stage is on screen: time-based scroll glide + the living hold (glaze light, breath)
+  var inView = true, lastT = 0;
+  function loop(ts) {
     raf = 0;
-    cur += (target - cur) * .18;
+    var dt = lastT ? Math.min(64, ts - lastT) : 16; lastT = ts;
+    cur += (target - cur) * (1 - Math.exp(-dt / 90));
     if (Math.abs(target - cur) < .0005) cur = target;
     paint(cur);
-    if (cur !== target) raf = requestAnimationFrame(loop);
+    if (cur !== target || (inView && motionOn() && !stage.hidden && !document.hidden)) raf = requestAnimationFrame(loop);
+    else lastT = 0;
   }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+    inView = en[0].isIntersecting;
+    if (inView && !raf) raf = requestAnimationFrame(loop);
+  }).observe(stage);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && inView && !raf) raf = requestAnimationFrame(loop); });
+  var mbtn = document.getElementById("motionBtn");
+  if (mbtn) mbtn.addEventListener("click", function () { setTimeout(function () { if (!raf) raf = requestAnimationFrame(loop); paint(cur); }, 0); });
   function onScroll() {
     var r = stage.getBoundingClientRect();
     if (r.bottom < -200 || r.top > window.innerHeight * 2) return;
@@ -190,6 +206,6 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () { resize(); paint(cur); });
-  window.STAGE = { refresh: function () { resize(); cur = target = progress(); paint(cur); } };
+  window.STAGE = { refresh: function () { resize(); cur = target = progress(); paint(cur); if (!raf) raf = requestAnimationFrame(loop); } };
   start(); resize(); target = cur = progress(); paint(cur);
 })();

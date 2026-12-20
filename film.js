@@ -79,6 +79,38 @@
     return null;
   }
 
+  // living hold: when the visitor stops, the film keeps moving on its own real frames. An eased ping-pong (cosine time
+  // map, fractional frames blended) starts on the exact frame the scrub rests on, stays inside that chapter's clean
+  // stretch and spans only 2-5 source frames (measured motion per chapter), so nothing visibly runs backwards.
+  // [first, last, span] in 1-based frame numbers; phones' knife stretch has its own segment
+  var SEGS = [[1, 34, 4], [40, 64, 3], [70, 96, 5], [103, 127, 2], [134, 160, 3], [166, 189, 4]];
+  var anchor = -1, aT0 = 0, scrubIdx = -1;
+  function blit(im, idx, alpha) {
+    var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(im, (W - dw) * focusX(idx), (H - dh) / 2, dw, dh);
+    ctx.globalAlpha = 1;
+  }
+  function idle(now) {
+    if (scrubIdx < 0 || !W) return false;
+    if (anchor !== scrubIdx) { anchor = scrubIdx; aT0 = now; }
+    var n = anchor + 1, seg = null;
+    if (set === "m" && n >= 138 && n <= 152) seg = [138, 152, 3];
+    else for (var k = 0; k < SEGS.length; k++) if (n >= SEGS[k][0] && n <= SEGS[k][1]) { seg = SEGS[k]; break; }
+    if (!seg) return false;
+    var dir = -1, span = Math.min(seg[2], n - seg[0]);
+    if (span < 2) { dir = 1; span = Math.min(seg[2], seg[1] - n); }
+    if (span < 1) return false;
+    var x = anchor + dir * span * (1 - Math.cos(2 * Math.PI * (now - aT0) / 5200)) / 2;
+    var i0 = Math.floor(x), a = x - i0, A = frames[i0], B = frames[Math.min(COUNT - 1, i0 + 1)];
+    if (!A) return false;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    blit(A, i0, 1);
+    if (B && a > .02) blit(B, i0 + 1, a);
+    lastIdx = -2;                                   // the next scrub draw repaints
+    return true;
+  }
+
   function draw(p, force) {
     if (!started) start();
     if (!W) resize();
@@ -86,14 +118,13 @@
     var idx = frameFor(Math.min(COUNT - 1, Math.max(0, Math.round(p * (COUNT - 1)))));
     var im = nearest(idx);
     if (!im) return;
+    if (frames[idx]) scrubIdx = idx;
     if (idx === lastIdx && !force) return;
     lastIdx = idx;
     // object-fit: cover
-    var iw = im.naturalWidth, ih = im.naturalHeight, s = Math.max(W / iw, H / ih);
-    var dw = iw * s, dh = ih * s;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.drawImage(im, (W - dw) * focusX(idx), (H - dh) / 2, dw, dh);
+    blit(im, idx, 1);
   }
 
-  window.FILM = { draw: draw, resize: resize, start: start, chapters: 6 };
+  window.FILM = { draw: draw, idle: idle, resize: resize, start: start, chapters: 6, loop: function () { return { anchor: anchor + 1, t: anchor < 0 ? null : +((performance.now() - aT0) / 1000).toFixed(2) }; } };
 })();

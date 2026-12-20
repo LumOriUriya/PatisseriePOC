@@ -43,12 +43,19 @@
     fin.classList.toggle("on", end);
   }
   function near() { var r = build.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
-  function loop() {
-    var target = progress();
-    cur += (target - cur) * (motionOn() ? 0.16 : 1);
+  // time-based glide; once the scroll rests (0.25 s) the film plays its living hold (FILM.idle) until the visitor moves on
+  var lastT = 0, restAt = 0;
+  function loop(ts) {
+    var target = progress(), dt = lastT ? Math.min(64, ts - lastT) : 16; lastT = ts;
+    cur += (target - cur) * (motionOn() ? 1 - Math.exp(-dt / 100) : 1);
     if (Math.abs(target - cur) < 0.0004) cur = target;
-    paint(cur);
-    if (cur !== target && near()) requestAnimationFrame(loop); else animating = false;
+    if (cur !== target) { restAt = 0; paint(cur); }
+    else {
+      if (!restAt) { restAt = ts; paint(cur); }
+      if (motionOn() && ts - restAt > 250) FILM.idle(ts);
+    }
+    if (near() && !build.hidden && !document.hidden && (cur !== target || motionOn())) requestAnimationFrame(loop);
+    else { animating = false; lastT = 0; restAt = 0; }
   }
 
   /* ---------- the switch ---------- */
@@ -73,7 +80,7 @@
     });
     try { localStorage.setItem("heroMode", m); } catch (e) {}
     if (fromUser && wasIn) scrollTo(0, active().offsetTop);
-    if (m === "choc") { FILM.resize(); FILM.start(); cur = progress(); paint(cur); }
+    if (m === "choc") { FILM.resize(); FILM.start(); cur = progress(); paint(cur); if (!animating) { animating = true; requestAnimationFrame(loop); } }
     else if (window.STAGE && STAGE.refresh) STAGE.refresh();
     window.dispatchEvent(new Event("resize"));
     place();

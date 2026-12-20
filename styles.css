@@ -658,3 +658,9 @@ html[dir="rtl"] .visit-img::after { background: linear-gradient(-90deg, rgba(20,
 }
 /* motion off, chocolate film: the final card follows the chapter grid instead of sitting on top of it */
 html[data-motion="off"] .film-final { position: relative; bottom: auto; margin-top: -120px; padding-bottom: 40px; }
+
+/* ===== living hold (2026-12-20): the Paris street behind the cake breathes on a slow 4% push, so the opening never
+   stands still; there is no footage of this cake, the glaze light and breath come from stage.js. Motion off = still. ===== */
+html[data-motion="on"] .cake-sticky::before { animation: parisBreathe 12s cubic-bezier(.45, 0, .55, 1) infinite; transform-origin: 30% 45%; will-change: transform; }
+html[dir="rtl"][data-motion="on"] .cake-sticky::before { transform-origin: 63% 45%; }
+@keyframes parisBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
