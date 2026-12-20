@@ -83,7 +83,7 @@
     finEl.classList.toggle("side", W >= 1100 && H >= 600 && motionOn());
     // the exploded view breathes: the layers close up 3.5% and open again (never wider than the photo) on a 5 s cycle (labels follow their layers)
     var now0 = (performance.now() - T0) / 1000;
-    if (!still && e > .6) e = e - .035 * e * (.5 - .5 * Math.cos(now0 * 2 * Math.PI / 5)));
+    if (!still && e > .6) e = e - .035 * e * (.5 - .5 * Math.cos(now0 * 2 * Math.PI / 5));
     var L = layout(Math.min(1, e), pFin);
     // living hold: the cake never freezes. While assembled (opening and order holds) it floats 2.5 px on a slow breath;
     // at every hold a light sweep crosses the honey glaze every 5.5 s. Time-based, so it runs while the visitor idles.
