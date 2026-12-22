@@ -91,7 +91,7 @@ html[lang="ar"] .logo-s { letter-spacing: 0; font-size: 13px; }
 @keyframes mq { to { transform: translateX(-50%); } }
 
 /* FILM: full-bleed real footage scrubbed by scroll */
-.film { position: relative; height: 900vh; background: #1a0e09; color: #fff; }
+.film { position: relative; background: #1a0e09; color: #fff; }
 .film-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 #film { position: absolute; inset: 0; width: 100%; height: 100%; }
 .film-shade { position: absolute; inset: 0; pointer-events: none;
@@ -338,7 +338,7 @@ html[lang="he"] .btn.pill, html[lang="ar"] .btn.pill { letter-spacing: .02em; fo
 @media (max-width: 1100px) { .nav { background: #0f0b08; color: var(--ink); } }
 
 /* THE CAKE STAGE */
-.cake { position: relative; height: 620vh; background: radial-gradient(70% 55% at 50% 58%, #2a1d14 0%, #140e0a 55%, #0b0806 100%); color: var(--ink); }
+.cake { position: relative; background: radial-gradient(70% 55% at 50% 58%, #2a1d14 0%, #140e0a 55%, #0b0806 100%); color: var(--ink); }
 .cake-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 #cakeCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
 .cake.ready #cakeCanvas { opacity: 1; }
@@ -609,7 +609,7 @@ html.choc .hdr::before { background: linear-gradient(rgba(28,15,9,.88), rgba(28,
 html[data-motion="off"] .hdr.solid, html[data-motion="off"] .promo, html[data-motion="off"] .vitrine { transition: none; }
 
 /* 4. "pack it" finale: the cake settles, a gold line-art box rises around it and the lid closes (2D, scrubbed by the scroll) */
-.pack { position: relative; height: 240vh; background: radial-gradient(70% 55% at 50% 55%, #22170f 0%, #120c09 60%, #0b0806 100%); --settle: 0; --base: 0; --lid: 0; --rib: 0; }
+.pack { position: relative; background: radial-gradient(70% 55% at 50% 55%, #22170f 0%, #120c09 60%, #0b0806 100%); --settle: 0; --base: 0; --lid: 0; --rib: 0; }
 .pack[hidden] { display: none; }
 .pack-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: 104px clamp(24px, 6vw, 96px) 40px; }
 .pack-copy { max-width: 440px; }
@@ -635,7 +635,7 @@ html[data-motion="off"] .hdr.solid, html[data-motion="off"] .promo, html[data-mo
   background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)); }
 html[dir="rtl"] .pack-copy { justify-self: start; }
 @media (max-width: 900px), (max-aspect-ratio: 9/10) {
-  .pack { height: 220vh; }
+
   .pack-sticky { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: 18px; padding: 104px 22px 32px; text-align: center; }
   .pack-stage { order: -1; width: min(78vw, 46vh, 440px); }
   .pack-copy { justify-self: center; max-width: 520px; }
@@ -669,3 +669,66 @@ html[data-motion="on"] .pack.closed .pack-stage { animation: packFloat 5.5s cubi
 html[data-motion="on"] .pack.closed .pack-box { animation: packGlow 4s ease-in-out infinite; }
 @keyframes packFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-7px) rotate(-.6deg); } }
 @keyframes packGlow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(214,178,110,0)); } 50% { filter: drop-shadow(0 0 10px rgba(214,178,110,.55)); } }
+
+/* ===== plain sections (2026-12-22, "למה זה לא וידאו רגיל פשוט"): nothing is pinned or follows the scroll position;
+   every moving picture is an ordinary looping <video> (vids.js) ===== */
+/* the cake, 1: its real footage beside the opening copy, cut to the cake's silhouette so the Paris street stays still */
+.cake-sticky { position: relative; top: auto; height: 100vh; height: 100svh; min-height: 620px; }
+.cake-media { position: absolute; z-index: 1; top: 50%; inset-inline-end: 7vw; width: min(44vw, 82svh); aspect-ratio: 1; transform: translateY(-44%); }
+.cake-media::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 7%; z-index: -1; background: radial-gradient(closest-side, rgba(0,0,0,.7), rgba(0,0,0,0)); }
+.cake-v { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: url("img/cake/clip-mask.png?v=1") center / 100% 100% no-repeat; mask: url("img/cake/clip-mask.png?v=1") center / 100% 100% no-repeat; }
+.cake-hero { opacity: 1; }
+/* the cake, 2: the exploded view of its photographed layers, each labelled, with the order card */
+.cake-layers { position: relative; min-height: 100vh; min-height: 100svh; padding: 112px clamp(20px, 6vw, 96px) 64px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.cake-layers .cake-title { position: relative; top: auto; opacity: 1; pointer-events: auto; padding: 0; }
+.exp-wrap { display: flex; align-items: stretch; gap: 28px; }
+.exp { position: relative; height: min(64svh, 760px); aspect-ratio: 606 / 1185; flex: none; }
+.exp .ly { position: absolute; max-width: none; }
+.exp .apricot { position: absolute; top: -4%; inset-inline-start: -14%; width: 22%; transform: rotate(-18deg); filter: drop-shadow(0 10px 16px rgba(0,0,0,.45)); }
+html[data-motion="on"] .exp .apricot { animation: apricotFloat 6s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes apricotFloat { 0%, 100% { transform: rotate(-18deg) translateY(0); } 50% { transform: rotate(-10deg) translateY(-10px); } }
+.cake-layers .cake-labels { position: relative; inset: auto; width: min(300px, 26vw); flex: none; pointer-events: auto; }
+.cake-layers .cake-labels li { top: var(--y); inset-inline-start: 0; width: 100%; opacity: 1; transform: translateY(-50%); padding-inline-start: 22px; }
+.cake-layers .cake-labels li::before { content: ""; position: absolute; top: .65em; inset-inline-end: 100%; width: 44px; height: 1px; background: rgba(214,178,120,.85); }
+.cake-layers .cake-labels li::after { content: ""; position: absolute; top: calc(.65em - 2px); inset-inline-end: calc(100% + 44px); width: 5px; height: 5px; border-radius: 50%; background: rgba(214,178,120,1); }
+.cake-layers .cake-final { position: relative; inset: auto; bottom: auto; opacity: 1; transform: none; pointer-events: auto; padding: 0; }
+@media (max-width: 1099px), (max-height: 599px) {
+  .cake-media { top: auto; bottom: 4svh; inset-inline: 0; margin: 0 auto; width: min(86vw, 50svh); transform: none; }
+  .cake-hero { top: 104px; }
+  .exp { height: min(56svh, 600px); }
+  .exp-wrap { gap: 16px; }
+  .cake-layers .cake-labels { width: max(118px, 33vw); }
+  .cake-layers .cake-labels li { padding-inline-start: 8px; }
+  .cake-layers .cake-labels li::before { width: 16px; }
+  .cake-layers .cake-labels li::after { inset-inline-end: calc(100% + 16px); }
+}
+html[data-motion="off"] .cake-sticky { height: 100vh; height: 100svh; min-height: 620px; }
+@media (max-width: 1099px), (max-height: 599px) { html[data-motion="off"] .cake-sticky { height: 100svh; min-height: 620px; } }
+
+/* the chocolate film: one screen per chapter, each with its own looping video */
+.film .chapters { position: static; inset: auto; width: auto; margin: 0; }
+.film .chapters li.ch { position: relative; inset: auto; bottom: auto; width: auto; height: 100vh; height: 100svh; min-height: 560px; opacity: 1; transform: none; overflow: hidden; }
+.film-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ch-copy { position: absolute; z-index: 2; inset-inline-start: clamp(20px, 6vw, 88px); bottom: clamp(40px, 9vh, 96px); width: min(560px, 86vw); }
+.ch-last .ch-copy { bottom: auto; top: 22vh; }
+.film .chapters .film-head { z-index: 2; top: 38%; }
+.film .chapters .film-head p { font-size: inherit; margin: 0 auto; }
+.film .chapters .film-head h2 { margin-bottom: 12px; }
+.film .chapters .film-final { z-index: 2; opacity: 1; transform: none; pointer-events: auto; }
+.film .film-dots { z-index: 2; }
+#choc-1 .ch-copy { bottom: clamp(40px, 7vh, 80px); }
+@media (max-width: 700px) {
+  .ch-copy { bottom: 64px; }
+  .ch-last .ch-copy { top: 112px; }
+  .film .chapters .film-head { top: 34%; }
+  #choc-5 .film-v { object-position: 70% 50%; }
+}
+html[data-motion="off"] .film .chapters { display: block; margin: 0; width: auto; }
+html[data-motion="off"] .film .chapters li.ch { opacity: 1; }
+html[data-motion="off"] .film .chapters h3 { font-size: clamp(40px, 5.2vw, 78px); }
+html[data-motion="off"] .film-dots { display: grid; }
+html[data-motion="off"] .film-final { position: absolute; margin-top: 0; padding-bottom: 0; }
+
+/* pack it: an ordinary screen; the packing plays once on its own clock (pack.js) */
+.pack-sticky { position: relative; top: auto; height: auto; min-height: 100vh; min-height: 100svh; }
+@media (max-width: 1099px), (max-height: 599px) { .exp .apricot { inset-inline-start: 2%; top: -9%; width: 17%; } }

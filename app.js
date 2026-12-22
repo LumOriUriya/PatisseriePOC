@@ -1,4 +1,4 @@
-/* Generic behaviour: i18n, header, vitrine, world rail, order → WhatsApp, chat button, motion control. The cake stage lives in stage.js. */
+/* Generic behaviour: i18n, header, vitrine, world rail, order → WhatsApp, chat button, motion control. The cake, the chocolate film and the atelier are plain videos (vids.js). */
 (function () {
   var B = window.BRAND, html = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -74,12 +74,8 @@
     ann[ai].classList.remove("on"); ai = (ai + 1) % ann.length; ann[ai].classList.add("on");
   }, 4200);
 
-  var atv = $("#atVideo");
-  var atNear = false;   // the atelier film loads only when it comes near the screen
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { atNear = es[0].isIntersecting; syncVideos(); }, { rootMargin: "300px 0px" }).observe(atv);
-  function syncVideos() {
-    if (motionOn() && atNear) { var p = atv.play(); if (p && p.catch) p.catch(function () {}); } else atv.pause();
-  }
+  // the atelier film is a plain video handled by vids.js (preloads a screen ahead, plays on screen, pauses off it)
+  function syncVideos() { if (window.VIDS) VIDS.sync(); }
 
   var pxEls = $$("[data-px]");
   function parallax() {

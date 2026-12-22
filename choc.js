@@ -1,9 +1,9 @@
-/* Hero switch: the layered MIEL cake (stage.js, #cake) or the chocolate film (film.js, #build).
+/* Hero switch: the layered MIEL cake (#cake) or the chocolate film (#build); both are plain sections with plain videos (vids.js).
    The choice is remembered; the switch shows only while the visitor is in the opening film. */
 (function () {
   var html = document.documentElement;
   var cake = document.getElementById("cake"), build = document.getElementById("build"), sw = document.getElementById("heroSwitch");
-  if (!cake || !build || !sw || !window.FILM) return;
+  if (!cake || !build || !sw) return;
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var motionOn = function () { return html.dataset.motion !== "off"; };
   var TXT = {
@@ -19,43 +19,6 @@
     $$("[data-choc]", build).forEach(function (el) { el.textContent = tx(el.dataset.choc); });
     var sp = document.getElementById("sigPrice");
     document.getElementById("chocPrice").textContent = sp ? sp.textContent : "";
-  }
-
-  /* ---------- the chocolate film, scrubbed by scroll (eased) ---------- */
-  var steps = $$("#steps li"), fin = document.getElementById("buildFinal"), head = document.getElementById("filmHead"), dots = $$("#filmDots i");
-  var TOTAL = 6 * 2.6 - 5 * 0.5, cur = 0, animating = false;
-  function progress() {
-    if (!motionOn()) return 1;
-    var r = build.getBoundingClientRect(), span = build.offsetHeight - innerHeight;
-    return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-  }
-  function chapterOf(p) { return Math.max(0, Math.min(5, Math.floor((p * TOTAL - 0.25) / 2.1))); }
-  function paint(p) {
-    FILM.draw(p);
-    var ch = chapterOf(p), end = p >= 0.9;
-    steps.forEach(function (li, i) {
-      var on = motionOn() && i === ch && p > 0.04 && !end;
-      li.classList.toggle("on", on);
-      if (motionOn()) li.toggleAttribute("inert", !on); else li.removeAttribute("inert");
-    });
-    dots.forEach(function (d, i) { d.classList.toggle("on", i <= ch && p > 0.04); });
-    head.classList.toggle("off", motionOn() && p > 0.04);
-    fin.classList.toggle("on", end);
-  }
-  function near() { var r = build.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
-  // time-based glide; once the scroll rests (0.25 s) the film plays its living hold (FILM.idle) until the visitor moves on
-  var lastT = 0, restAt = 0;
-  function loop(ts) {
-    var target = progress(), dt = lastT ? Math.min(64, ts - lastT) : 16; lastT = ts;
-    cur += (target - cur) * (motionOn() ? 1 - Math.exp(-dt / 100) : 1);
-    if (Math.abs(target - cur) < 0.0004) cur = target;
-    if (cur !== target) { restAt = 0; paint(cur); }
-    else {
-      if (!restAt) { restAt = ts; paint(cur); }
-      if (motionOn() && ts - restAt > 250) FILM.idle(ts);
-    }
-    if (near() && !build.hidden && !document.hidden && (cur !== target || motionOn())) requestAnimationFrame(loop);
-    else { animating = false; lastT = 0; restAt = 0; }
   }
 
   /* ---------- the switch ---------- */
@@ -80,8 +43,6 @@
     });
     try { localStorage.setItem("heroMode", m); } catch (e) {}
     if (fromUser && wasIn) scrollTo(0, active().offsetTop);
-    if (m === "choc") { FILM.resize(); FILM.start(); cur = progress(); paint(cur); if (!animating) { animating = true; requestAnimationFrame(loop); } }
-    else if (window.STAGE && STAGE.refresh) STAGE.refresh();
     window.dispatchEvent(new Event("resize"));
     place();
   }
@@ -99,17 +60,10 @@
   $$('a[href="#cake"]').forEach(function (a) {
     a.addEventListener("click", function (e) { if (mode === "choc") { e.preventDefault(); build.scrollIntoView(); } });
   });
-  addEventListener("scroll", function () {
-    place();
-    if (mode !== "choc") return;
-    if (build.getBoundingClientRect().top < innerHeight * 2.5) FILM.start();
-    if (near() && !animating) { animating = true; requestAnimationFrame(loop); }
-  }, { passive: true });
-  addEventListener("resize", function () { if (mode === "choc") { FILM.resize(); paint(cur); } place(); });
+  addEventListener("scroll", place, { passive: true });
+  addEventListener("resize", place);
   var langSel = document.getElementById("lang");
   if (langSel) langSel.addEventListener("change", function () { setTimeout(texts, 0); });
-  var mb = document.getElementById("motionBtn");
-  if (mb) mb.addEventListener("click", function () { if (mode === "choc") { FILM.start(); cur = progress(); paint(cur); } });
 
   texts();
   setMode(mode, false);

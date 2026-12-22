@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0e0a08" />
-  <link rel="preload" as="image" href="img/cake/l0.webp" type="image/webp" />
+  <link rel="preload" as="image" href="video/cake-poster.webp?v=2" type="image/webp" fetchpriority="high" />
   <title>Miel Pâtisserie</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   <script>
@@ -25,7 +25,7 @@
     })();
   </script>
   <link rel="stylesheet" href="fonts/index.css" />
-  <link rel="stylesheet" href="styles.css?v=live3" />
+  <link rel="stylesheet" href="styles.css?v=20261222a" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
@@ -63,10 +63,14 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- THE CAKE: one photograph of the house entremet, layer by layer with the scroll -->
+    <!-- THE CAKE (2026-12-22, "למה זה לא וידאו רגיל פשוט"): plain sections, nothing follows the scroll position.
+         1. the house entremet playing its real footage (one muted looping video) beside the opening copy;
+         2. the same cake as an exploded view of its photographed layers, every layer labelled, with the order card. -->
     <section class="cake" id="cake" aria-labelledby="heroTitle">
-      <div class="cake-sticky">
-        <canvas id="cakeCanvas" role="img" data-ta="aria-label:cakeCanvas"></canvas>
+      <div class="cake-sticky cake-open">
+        <div class="cake-media" aria-hidden="true">
+          <video class="cake-v" id="cakeVideo" muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture poster="video/cake-poster.webp?v=2" data-d="video/cake-d.mp4?v=2" data-m="video/cake-m.mp4?v=2" data-hero=""></video>
+        </div>
         <div class="cake-hero" id="cakeHero">
           <p class="kicker" data-t="heroKicker"></p>
           <h1 id="heroTitle" data-th="heroTitle"></h1>
@@ -76,56 +80,89 @@
             <a class="link-light" href="#collection" data-t="heroBtn1"></a>
           </div>
         </div>
+        <span class="scroll-hint" aria-hidden="true"><span data-t="scrollHint"></span><i></i></span>
+      </div>
+      <div class="cake-layers">
         <div class="cake-title" id="cakeTitle">
           <p class="kicker" data-t="layersKicker"></p>
           <h2 id="buildTitle" data-t="layersTitle"></h2>
         </div>
-        <ol class="cake-labels" id="cakeLabels" data-ta="aria-label:layersList">
-          <li><span class="ll-n" data-t="lyCrown"></span><span class="ll-d" data-t="lyCrownD"></span></li>
-          <li><span class="ll-n" data-t="lyMousse"></span><span class="ll-d" data-t="lyMousseD"></span></li>
-          <li><span class="ll-n" data-t="lyHeart"></span><span class="ll-d" data-t="lyHeartD"></span></li>
-          <li><span class="ll-n" data-t="lySponge"></span><span class="ll-d" data-t="lySpongeD"></span></li>
-          <li><span class="ll-n" data-t="lyCrunch"></span><span class="ll-d" data-t="lyCrunchD"></span></li>
-        </ol>
-        <div class="cake-final" id="cakeFinal">
+        <div class="exp-wrap">
+          <div class="exp" aria-hidden="true">
+            <img class="ly ly0" src="img/cake/l0.webp" alt="" loading="lazy" decoding="async" style="left:5.45%;top:0.68%;width:93.23%;height:26.50%" /><img class="ly ly1" src="img/cake/l1.webp" alt="" loading="lazy" decoding="async" style="left:1.49%;top:24.98%;width:95.87%;height:20.34%" /><img class="ly ly2" src="img/cake/l2.webp" alt="" loading="lazy" decoding="async" style="left:7.59%;top:43.29%;width:89.27%;height:14.09%" /><img class="ly ly3" src="img/cake/l3.webp" alt="" loading="lazy" decoding="async" style="left:6.77%;top:55.36%;width:90.26%;height:17.05%" /><img class="ly ly4" src="img/cake/l4.webp" alt="" loading="lazy" decoding="async" style="left:0.99%;top:70.63%;width:95.71%;height:16.79%" /><img class="ly ly5" src="img/cake/l5.webp" alt="" loading="lazy" decoding="async" style="left:3.30%;top:85.49%;width:97.85%;height:14.09%" />
+            <img class="apricot" src="img/cake/apricot.webp" alt="" loading="lazy" decoding="async" />
+          </div>
+          <ol class="cake-labels" id="cakeLabels" data-ta="aria-label:layersList">
+            <li style="--y:17.38%"><span class="ll-n" data-t="lyCrown"></span><span class="ll-d" data-t="lyCrownD"></span></li>
+            <li style="--y:34.01%"><span class="ll-n" data-t="lyMousse"></span><span class="ll-d" data-t="lyMousseD"></span></li>
+            <li style="--y:48.78%"><span class="ll-n" data-t="lyHeart"></span><span class="ll-d" data-t="lyHeartD"></span></li>
+            <li style="--y:62.28%"><span class="ll-n" data-t="lySponge"></span><span class="ll-d" data-t="lySpongeD"></span></li>
+            <li style="--y:77.47%"><span class="ll-n" data-t="lyCrunch"></span><span class="ll-d" data-t="lyCrunchD"></span></li>
+          </ol>
+        </div>
+        <div class="cake-final on" id="cakeFinal">
           <h3 data-t="buildFinalT"></h3>
           <p><span data-t="buildFinalD"></span><span class="price" id="sigPrice"></span></p>
           <a class="btn btn-gold" href="#order" data-t="buildFinalBtn"></a>
         </div>
-        <span class="scroll-hint" aria-hidden="true"><span data-t="scrollHint"></span><i></i></span>
       </div>
     </section>
 
-    <!-- SWITCH B: the chocolate film (real macro footage scrubbed by the scroll); the hero switch picks cake or chocolate -->
+    <!-- SWITCH B: the chocolate film, one section per chapter, each with its own looping video of the real macro footage;
+         the hero switch picks cake or chocolate -->
     <section class="film" id="build" aria-labelledby="chocTitle" hidden>
       <h1 class="sr" id="chocH1"></h1><!-- the page h1 while the cake section is hidden (this section is hidden otherwise) -->
-      <div class="film-sticky">
-        <canvas id="film" role="img" data-ta="aria-label:buildCanvas"></canvas>
-        <div class="film-shade" aria-hidden="true"></div>
-        <div class="film-head" id="filmHead">
-          <p class="kicker" data-t="buildKicker"></p>
-          <h2 id="chocTitle" data-th="buildTitle"></h2>
-          <p class="film-sub" data-t="buildSub"></p>
-        </div>
-        <ol class="chapters" id="steps">
-          <li><span class="ch-n" aria-hidden="true">01</span><h3 data-t="c1t"></h3><p data-t="c1d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">02</span><h3 data-t="c2t"></h3><p data-t="c2d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">03</span><h3 data-t="c3t"></h3><p data-t="c3d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">04</span><h3 data-t="c4t"></h3><p data-t="c4d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">05</span><h3 data-t="c5t"></h3><p data-t="c5d"></p></li>
-          <li><span class="ch-n" aria-hidden="true">06</span><h3 data-t="c6t"></h3><p data-t="c6d"></p></li>
-        </ol>
-        <div class="film-final" id="buildFinal">
-          <h3 data-choc="finT"></h3>
-          <p><span data-choc="finD"></span><span class="price" id="chocPrice"></span></p>
-          <a class="btn btn-gold" href="#order" data-choc="finBtn"></a>
-        </div>
-        <div class="film-dots" aria-hidden="true" id="filmDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="film-load" id="filmLoad" aria-hidden="true"><i></i></div>
-      </div>
+      <ol class="chapters" id="steps">
+        <li class="film-sticky ch" id="choc-1">
+          <video class="film-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="video/choc/c1-d.webp" data-pd="video/choc/c1-d.webp" data-pm="video/choc/c1-m.webp" data-d="video/choc/c1-d.mp4" data-m="video/choc/c1-m.mp4"></video>
+          <div class="film-shade" aria-hidden="true"></div>
+          <div class="film-head" id="filmHead">
+            <p class="kicker" data-t="buildKicker"></p>
+            <h2 id="chocTitle" data-th="buildTitle"></h2>
+            <p class="film-sub" data-t="buildSub"></p>
+          </div>
+          <div class="ch-copy"><span class="ch-n" aria-hidden="true">01</span><h3 data-t="c1t"></h3><p data-t="c1d"></p></div>
+          <div class="film-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        </li>
+        <li class="film-sticky ch" id="choc-2">
+          <video class="film-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="video/choc/c2-d.webp" data-pd="video/choc/c2-d.webp" data-pm="video/choc/c2-m.webp" data-d="video/choc/c2-d.mp4" data-m="video/choc/c2-m.mp4"></video>
+          <div class="film-shade" aria-hidden="true"></div>
+          <div class="ch-copy"><span class="ch-n" aria-hidden="true">02</span><h3 data-t="c2t"></h3><p data-t="c2d"></p></div>
+          <div class="film-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        </li>
+        <li class="film-sticky ch" id="choc-3">
+          <video class="film-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="video/choc/c3-d.webp" data-pd="video/choc/c3-d.webp" data-pm="video/choc/c3-m.webp" data-d="video/choc/c3-d.mp4" data-m="video/choc/c3-m.mp4"></video>
+          <div class="film-shade" aria-hidden="true"></div>
+          <div class="ch-copy"><span class="ch-n" aria-hidden="true">03</span><h3 data-t="c3t"></h3><p data-t="c3d"></p></div>
+          <div class="film-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        </li>
+        <li class="film-sticky ch" id="choc-4">
+          <video class="film-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="video/choc/c4-d.webp" data-pd="video/choc/c4-d.webp" data-pm="video/choc/c4-m.webp" data-d="video/choc/c4-d.mp4" data-m="video/choc/c4-m.mp4"></video>
+          <div class="film-shade" aria-hidden="true"></div>
+          <div class="ch-copy"><span class="ch-n" aria-hidden="true">04</span><h3 data-t="c4t"></h3><p data-t="c4d"></p></div>
+          <div class="film-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        </li>
+        <li class="film-sticky ch" id="choc-5">
+          <video class="film-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="video/choc/c5-d.webp" data-pd="video/choc/c5-d.webp" data-pm="video/choc/c5-m.webp" data-d="video/choc/c5-d.mp4" data-m="video/choc/c5-m.mp4"></video>
+          <div class="film-shade" aria-hidden="true"></div>
+          <div class="ch-copy"><span class="ch-n" aria-hidden="true">05</span><h3 data-t="c5t"></h3><p data-t="c5d"></p></div>
+          <div class="film-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        </li>
+        <li class="film-sticky ch ch-last" id="choc-6">
+          <video class="film-v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture poster="video/choc/c6-d.webp" data-pd="video/choc/c6-d.webp" data-pm="video/choc/c6-m.webp" data-d="video/choc/c6-d.mp4" data-m="video/choc/c6-m.mp4"></video>
+          <div class="film-shade" aria-hidden="true"></div>
+          <div class="ch-copy"><span class="ch-n" aria-hidden="true">06</span><h3 data-t="c6t"></h3><p data-t="c6d"></p></div>
+          <div class="film-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <div class="film-final on" id="buildFinal">
+            <h3 data-choc="finT"></h3>
+            <p><span data-choc="finD"></span><span class="price" id="chocPrice"></span></p>
+            <a class="btn btn-gold" href="#order" data-choc="finBtn"></a>
+          </div>
+        </li>
+      </ol>
     </section>
 
-    <!-- PACK IT: after the cake hold the cake settles and a gold line-art box closes around it (2D, CSS only, scrubbed by the scroll) -->
+    <!-- PACK IT: the cake settles and a gold line-art box closes around it (2D, CSS only, plays once on its own clock when the section comes on screen) -->
     <section class="pack" id="pack" aria-labelledby="packTitle">
       <div class="pack-sticky">
         <div class="pack-copy">
@@ -220,7 +257,7 @@
     <!-- ATELIER -->
     <section class="atelier" aria-labelledby="atTitle">
       <div class="at-media">
-        <video id="atVideo" src="video/atelier.mp4" poster="video/atelier.jpg" muted loop playsinline preload="none" data-ta="aria-label:atelierVideo"></video>
+        <video id="atVideo" poster="video/atelier.jpg" muted loop playsinline preload="none" data-d="video/atelier-d.mp4?v=2" data-m="video/atelier-m.mp4?v=2" data-ta="aria-label:atelierVideo"></video>
       </div>
       <div class="at-copy">
         <p class="kicker" data-t="atelierKicker"></p>
@@ -339,11 +376,10 @@
 
   <script src="brands.js?v=up1"></script>
   <script src="db.js?v=up1"></script>
-  <script src="i18n.js?v=up1"></script>
-  <script src="stage.js?v=live5"></script>
-  <script src="app.js?v=live4"></script>
-  <script src="film.js?v=live3"></script>
-  <script src="choc.js?v=live3"></script>
-  <script src="pack.js?v=up1"></script>
+  <script src="i18n.js?v=20261222a"></script>
+  <script src="app.js?v=20261222a"></script>
+  <script src="vids.js?v=1"></script>
+  <script src="choc.js?v=20261222a"></script>
+  <script src="pack.js?v=20261222a"></script>
 </body>
 </html>
